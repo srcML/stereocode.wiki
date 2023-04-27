@@ -28,7 +28,7 @@ Class stereotypes can be classified into the following categories:
     </thead>
     <tbody>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/aalramadan/ceng3511/wiki/Class-Stereotypes#entity>Entity</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#entity>Entity</td>
             <td>Encapsulates data and behavior. Keeper of data model and/or business logic. No controller methods.</td>
         </tr>       
         <tr>
