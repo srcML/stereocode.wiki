@@ -8,12 +8,12 @@ A class signature can be presented in two complementary views that highlight the
 
 In the **detailed** view, the frequency distribution counts of the stereotypes is given (get, set, controller, etc). The detailed view shows the internal components of a class and its responsibilities in terms of types of methods. It minimizes, to a large degree, interaction with other classes.<sup>[1]</sup>
 
-![](https://user-images.githubusercontent.com/55710790/231694373-a32e9c3d-7f00-43ec-adde-9072050b097e.png)<br/>
+![](https://user-images.githubusercontent.com/55710790/234762575-9b4a396c-7f12-4bd2-a78a-878361fab36c.png)<br/>
 *FIGURE 1. Detailed view of two class signatures (from the open source system HippoDraw).<sup>[1]</sup>*
 
-In the summarized view, the frequency distribution counts of the stereotype categories is given (accessor, mutator, creational, etc). The summarized view shows the degree of coupling of the class with other classes in the system. It also shows the degree of cohesion within the class iteself. Additionally, parts of the system not yet implemented (degenerate) are shown.<sup>[1]</sup>
+In the **summarized** view, the frequency distribution counts of the stereotype categories is given (accessor, mutator, creational, etc). The summarized view shows the degree of coupling of the class with other classes in the system. It also shows the degree of cohesion within the class iteself. Additionally, parts of the system not yet implemented (degenerate) are shown.<sup>[1]</sup>
 
-![](https://user-images.githubusercontent.com/55710790/231694337-2753206e-6c0b-4954-aa02-66f1686fe28e.png)<br/>
+![](https://user-images.githubusercontent.com/55710790/234762587-3982bd6d-3f8b-4c87-a12b-e44073466c86.png)<br/>
 *FIGURE 2. Summarized view of two class signatures (from the open-source system HippoDraw).<sup>[1]</sup>*
 
 # Taxonomy of Class Stereotypes
@@ -32,52 +32,52 @@ Class stereotypes can be classified into the following categories:
             <td>Encapsulates data and behavior. Keeper of data model and/or business logic. No controller methods.</td>
         </tr>       
         <tr>
-            <td style="text-align: center;">Minimal Entity</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#minimal-entity>Minimal Entity</td>
             <td>Special case of Entity. Consists only of get, set, and command methods</td>
         </tr>   
            <tr>
-            <td style="text-align: center;">Data Provider</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#data-provider>Data Provider</td>
             <td>Encapsulates data and consists mainly of accessor methods</td>
         </tr>       
         <tr>
-            <td style="text-align: center;">Commander</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#commander>Commander</td>
             <td>Encapsulates behavior and consists mainly of mutator methods</td>
         </tr>   
          <tr>
-            <td style="text-align: center;">Boundary</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#boundary>Boundary</td>
             <td>Communicator with a large percentage of collaborational methods and a low percentage of controller methods. It also doesn't have many factory methods
 </td>
         </tr>       
         <tr>
-            <td style="text-align: center;">Factory</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#factory>Factory</td>
         <td>Creator of objects and has mostly factory methods</td>
         </tr>   
          <tr>
-            <td style="text-align: center;">Controller</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#controller>Controller</td>
         <td>Provides functionality to control external objects. Consists mostly of controller and factory methods</td>
         </tr>   
            <tr>
-            <td style="text-align: center;">Pure Controller</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#pure-controller>Pure Controller</td>
         <td>Special case of controller. Consists only of controller and factory methods</td>
         </tr>       
         <tr>
-            <td style="text-align: center;">Large Class</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#large-class>Large Class</td>
         <td>Contains a large number of methods that combine multiple roles, such as Data Provider, Commander, Controller, and Factory</td>
         </tr>   
          <tr>
-            <td style="text-align: center;">Lazy Class </td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#lazy-class>Lazy Class </td>
         <td>Consists mostly of get, set, and degenerates methods. Occurrence of other methods is low</td>
         </tr>       
         <tr>
-            <td style="text-align: center;">Degenerate</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#degenerate-class>Degenerate Class</td>
         <td>Consists mostly of degenerate methods that do not read/write to the object's state
         </tr>  
           <tr>
-            <td style="text-align: center;">Data Class</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#data-class>Data Class</td>
         <td>Consists only of get and set methods
         </tr>  
           <tr>
-            <td style="text-align: center;">Small Class</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#small-class>Small Class</td>
         <td>Consists only of one or two methods
         </tr>  
     </tbody>
@@ -225,7 +225,7 @@ To identify the class stereotype **Small Class**, the following rules need to be
 *  Number of methods in a class is less than 3<br/>
 |methods| < 3 
 
-![](https://user-images.githubusercontent.com/55710790/231696224-0716c372-6c77-464f-9b48-5860cc6e221e.png)<br/>
+![](https://user-images.githubusercontent.com/55710790/234762018-7ee7d1fb-1724-4be9-bff7-08b56abcfe62.png)<br/>
 *FIGURE 3. Class stereotypes and their signatures (from the open source system HippoDraw).<sup>[1]</sup>*
 
 # Stereocode Tool
