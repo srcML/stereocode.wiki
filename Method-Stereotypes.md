@@ -16,68 +16,68 @@ Method stereotypes can be classified into five main categories depending on the 
     </thead>
     <tbody>
         <tr>
-            <td rowspan=4  style="text-align: center;">Structural Accessor</td>
-            <td style="text-align: center;">get</td>
+            <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#structural-accessors>Structural Accessor</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#get>get</td>
             <td style="text-align: left;">Returns a data member</td>
         </tr>
         <tr>
-            <td style="text-align: center;">predicate</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>predicate</td>
             <td style="text-align: left;">Returns Boolean value that is not a data member</td>
         </tr>
         <tr>
-            <td style="text-align: center; ">property</td>
+            <td style="text-align: center; "><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#property>property</td>
             <td style="text-align: left;">Returns info about data members</td>
         </tr>
         <tr>
-            <td style="text-align: center;">void-accessor</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#void-accessor>void-accessor</td>
             <td style="text-align: left;">Returns information via a parameter</td>
         </tr>       
         <tr>
-            <td rowspan=3  style="text-align: center;">Structural Mutator</td>
-            <td style="text-align: center;">set</td>
+            <td rowspan=3  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#structural-mutators>Structural Mutator</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#set>set</td>
             <td style="text-align: left;">Sets a data member</td>
         </tr>
         <tr>
-            <td style="text-align: center;">command</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#command>command</td>
             <td rowspan=2 style="text-align: left;">Performs a complex change to the object’s state</td>
         </tr>
         <tr>
-            <td style="text-align: center;">non-void-command</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#non-void-command>non-void-command</td>
         </tr>
         <tr>
-            <td rowspan=4  style="text-align: center;">Creational</td>
-            <td style="text-align: center;">constructor</td>
+            <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#creational>Creational</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#constructor-copy-constructor--destructor>constructor</td>
             <td rowspan=4 style="text-align: left;">Creates and/or destroys objects</td>
         </tr>
         <tr>
-            <td style="text-align: center;">copy-constructor</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#constructor-copy-constructor--destructor>copy-constructor</td>
         </tr>
         <tr>
-            <td style="text-align: center;">destructor</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#constructor-copy-constructor--destructor>destructor</td>
         </tr>
         <tr>
-            <td style="text-align: center;">factory</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#factory>factory</td>
         </tr>
         <tr>
-            <td rowspan=2  style="text-align: center;">Collaborational</td>
-            <td style="text-align: center;">collaborator</td>
+            <td rowspan=2  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#collaborational>Collaborational</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#collaborator>collaborator</td>
             <td style="text-align: left;">Works with objects (parameter, local variable, pointer/reference, or return object)</td>
         </tr>
         <tr>
-            <td style="text-align: center;">controller</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#controller>controller</td>
             <td style="text-align: left;">Changes only an external object’s state (not this)</td>
         </tr>
         <tr>
-            <td rowspan=3  style="text-align: center;">Degenerate</td>
-            <td style="text-align: center;">incidental</td>
+            <td rowspan=3  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#incidental>incidental</td>
             <td style="text-align: left;">Does not read/change the object’s state. No calls to other class methods</td>
         </tr>
         <tr>
-            <td style="text-align: center;">stateless</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless</td>
             <td style="text-align: left;">Does not read/change the object’s state. One call to other class methods</td>
         </tr>
          <tr>
-            <td style="text-align: center;">empty</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#empty>empty</td>
             <td style="text-align: left;">Has no statements</td>
         </tr>
     </tbody>
@@ -311,7 +311,7 @@ void Point::process() const {
 A method can be labeled with one or more stereotypes. The stereotypes in the categories Accessor, Mutator, and Creational are known as **primary** stereotypes. The stereotypes in the categories Collaborational and Degenerate can be primary as well as **secondary** stereotypes. A method can only have one primary stereotype and one or more secondary stereotypes. For example, a *set-collaborator* is a method that changes an object of another class.<sup>[8]</sup>
 
 ```c++
-// @stereotype collaborator-factory
+// @stereotype collaborator factory
 PlotterBase* DisplayController::createDisplay(const string& name){
   DataRepController* controller = DataRepController::instance();
   DataRep* rep = controller->createDataRep(name);
@@ -319,14 +319,14 @@ PlotterBase* DisplayController::createDisplay(const string& name){
   return createDisplay(rep);
 }
  
-// @stereotype collaborator-property
+// @stereotype collaborator property
 const vector<string>& DisplayController::getDisplayTypes() const{
   DataRepFactory* factory = DataRepFactory::instance();
 
   return factory->names();
 }
  
-// @stereotype collaborator-command
+// @stereotype collaborator command
 void setIntervalCount (const PlotterBase* plotter, int count){
   int i = activeDataRepIndex(plotter);
   if (i < 0) return;
