@@ -71,11 +71,11 @@ Method stereotypes can be classified into five main categories depending on the 
         <tr>
             <td rowspan=3  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#incidental>incidental</td>
-            <td style="text-align: left;">Does not read/change the object’s state. No calls to other methods of the same class</td>
+            <td style="text-align: left;">Does not read/change the object’s state. No calls to other methods of the same object</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless</td>
-            <td style="text-align: left;">Does not read/change the object’s state. One call to other methods of the same class</td>
+            <td style="text-align: left;">Does not read/change the object’s state. One call to other methods of the same object</td>
         </tr>
          <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#empty>empty</td>
