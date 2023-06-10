@@ -26,7 +26,7 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td style="text-align: center; "><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#property>property</td>
-            <td style="text-align: left;">Returns information about data members</td>
+            <td style="text-align: left;">Returns information based on data members</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#void-accessor>void-accessor</td>
@@ -39,10 +39,11 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#command>command</td>
-            <td rowspan=2 style="text-align: left;">Performs a complex change to the object’s state</td>
+            <td style="text-align: left;">Performs a complex change to the object’s state. Doesn't return any value</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#non-void-command>non-void-command</td>
+            <td style="text-align: left;">Performs a complex change to the object’s state. Returns a non-boolean value</td>
         </tr>
         <tr>
             <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#creational>Creational</td>
@@ -70,11 +71,11 @@ Method stereotypes can be classified into five main categories depending on the 
         <tr>
             <td rowspan=3  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#incidental>incidental</td>
-            <td style="text-align: left;">Does not read/change the object’s state. No calls to other class methods</td>
+            <td style="text-align: left;">Does not read/change the object’s state. No calls to other methods of the same class</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless</td>
-            <td style="text-align: left;">Does not read/change the object’s state. One call to other class methods</td>
+            <td style="text-align: left;">Does not read/change the object’s state. One call to other methods of the same class</td>
         </tr>
          <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#empty>empty</td>
@@ -108,7 +109,7 @@ const string& DataSource::getName() const;
 
 * ### predicate
 
-A **predicate** method is an accessor that computes a boolean value from the data member(s) and returns it.
+A **predicate** method is an accessor that computes a Boolean value from the data member(s) and returns it.
 
 ```c++
 // @stereotype predicate 
@@ -122,7 +123,7 @@ bool DataSource::isValidLabel(const string& label) const{
 
 * ### property
 
-A **property** method is an accessor that returns information about the data member(s) of an object.
+A **property** method is an accessor that returns information about an object using data member values. It can compute a result, compare objects, or convert a class object.
 
 ```c++
 // @stereotype property
@@ -183,7 +184,7 @@ void setLabels(const vector<string>& v){
 
 * ### command
 
-A **command** method is a mutator that modifies the state of an object in a complex way. Typically, a command method does not return any value.
+A **command** method is a mutator that modifies the state of an object in a complex way. A command method does not return any value.
 
 ```c++
 // stereotype command
