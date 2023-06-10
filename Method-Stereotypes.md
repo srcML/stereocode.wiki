@@ -16,9 +16,12 @@ Method stereotypes can be classified into five main categories depending on the 
     </thead>
     <tbody>
         <tr>
-            <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#structural-accessors>Structural Accessor</td>
+            <td rowspan=5  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#structural-accessors>Structural Accessor</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#get>get</td>
-            <td style="text-align: left;">Returns a data member</td>
+            <td rowspan=2 style="text-align: left;">Returns a data member</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>non-const-get</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>predicate</td>
@@ -26,7 +29,7 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td style="text-align: center; "><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#property>property</td>
-            <td style="text-align: left;">Returns information based on data members</td>
+            <td style="text-align: left;">Returns non-Boolean value that is not a data member</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#void-accessor>void-accessor</td>
@@ -39,11 +42,10 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#command>command</td>
-            <td style="text-align: left;">Performs a complex change to the object’s state. Doesn't return any value</td>
+            <td rowspan=2 style="text-align: left;">Performs a complex change to the object’s state.</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#non-void-command>non-void-command</td>
-            <td style="text-align: left;">Performs a complex change to the object’s state. Returns a non-boolean value</td>
         </tr>
         <tr>
             <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#creational>Creational</td>
@@ -69,13 +71,13 @@ Method stereotypes can be classified into five main categories depending on the 
             <td style="text-align: left;">Changes only an external object’s state (not this)</td>
         </tr>
         <tr>
-            <td rowspan=3  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
+            <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#incidental>incidental</td>
-            <td style="text-align: left;">Does not read/change the object’s state. No calls to other methods of the same object</td>
+            <td style="text-align: left;">Does not read/change the object’s state. No calls to other methods of the same class</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless</td>
-            <td style="text-align: left;">Does not read/change the object’s state. One call to other methods of the same object</td>
+            <td style="text-align: left;">Does not read/change the object’s state. One call to other methods of the same class</td>
         </tr>
          <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#empty>empty</td>
@@ -92,18 +94,27 @@ A **structural accessor** is a read-only method that returns information about t
 
 * ### get
 
-A **get** method is a simple accessor that returns the value of some data member.
+A **get** method is a simple accessor that returns the value of some data member. 
 
 ```c++
-// The class DataSource supplies one or more arrays of data
 // @stereotype get
-bool DataSource::isNull() const{
+bool dataSource::isNull() const{
    return m_is_null;
 }
 
-// @stereotype get
-const string& DataSource::getName() const; 
+// @stereotype non-const-get
+const string& dataSource::getName() const; 
     return m_ds_name;
+}
+```
+* ### non-const-get
+
+A **non-const-get** method is a **get** method that is not constant. 
+
+```c++
+// @stereotype non-const-get
+std::vector<int> dataSource::getValues(){
+    return values;
 }
 ```
 
@@ -113,7 +124,7 @@ A **predicate** method is an accessor that computes a Boolean value from the dat
 
 ```c++
 // @stereotype predicate 
-bool DataSource::isValidLabel(const string& label) const{
+bool dataSource::isValidLabel(const string& label) const{
   vector<string>::const_iterator first = find(m_labels.begin(), m_labels.end(), label);
   bool yes = first != m_labels.end();
 
@@ -123,11 +134,11 @@ bool DataSource::isValidLabel(const string& label) const{
 
 * ### property
 
-A **property** method is an accessor that returns information about an object using data member values. It can compute a result, compare objects, or convert a class object.
+A **property** method is an accessor that returns information (not Boolean) about an object using data member values. It can compute a result, compare objects, or convert an object. 
 
 ```c++
 // @stereotype property
-unsigned int DataSource::columns () const{
+unsigned int dataSource::columns () const{
   return static_cast<unsigned int>(m_labels.size());
 }
 
@@ -169,41 +180,40 @@ A **set** method is a mutator that modifies the value of a data member.
 
 ```c++
 // @stereotype set 
-void DataSource::setName(const string& name){
+void dataSource::setName(const string& name){
   m_ds_name = name;
-  notifyObservers ();
 }
 
 // @stereotype set
-void setLabels(const vector<string>& v){
+boolean setLabels(const vector<string>& v){
   m_labels = v;
-  notifyObservers ();
+  return true;
 }
 
 ```
 
 * ### command
 
-A **command** method is a mutator that modifies the state of an object in a complex way. A command method does not return any value.
+A **command** method is a mutator that modifies the state of an object in a complex way. Typically, a command method does not return any value or returns a Boolean value.
 
 ```c++
-// stereotype command
+// @stereotype command
 void clear(); 
 
 // @stereotype command
-void draw(int x, int y);
-
-// @stereotype command
-virtual void reserve(int count ); 
+bool draw(int x, int y);
 ```
 
 * ### non-void-command
 
-A **non-void-command** method is a mutator that modifies the state of an object in a complex way and returns a non-boolean value.
+A **non-void-command** method is a mutator that modifies the state of an object in a complex way and returns a non-Boolean value.
 
 ```c++
 // @stereotype non-void-command
 int reshape(int x, int y);
+
+// @stereotype command
+double reserve(int count); 
 
 ```
 
@@ -213,15 +223,14 @@ A **creational** method is a method that creates and/or destroys objects. There 
 * ### constructor, copy-constructor, & destructor
 
 ```c++
-// The class DisplayController is an interface between a graphic user interface and the displays
 // @stereotype constructor
-DisplayController();
+displayController();
 
 // @stereotype copy-constructor
-DisplayController(const DataSource&);
+displayController(const dataSource&);
 	
 // @stereotype destructor
-~DisplayController();
+~displayController();
 ```
 
 * ### factory
@@ -230,9 +239,9 @@ A **factory** method is a creational method that creates an object and returns i
 
 ```c++
 // @stereotype factory
-PlotterBase* DisplayController::createDisplay(const string& name){
-  DataRepController* controller = DataRepController::instance();
-  DataRep* rep = controller->createDataRep(name);
+plotterBase* displayController::createDisplay(const string& name){
+  dataRepController* controller = dataRepController::instance();
+  dataRep* rep = controller->createDataRep(name);
 
   return createDisplay(rep);
 }
@@ -247,9 +256,9 @@ A **collaborator** method works on objects that belong to classes other than its
 
 ```c++
 // @stereotype collaborator
-bool DisplayController::hasControlPoints(const PlotterBase* plotter) const{
+bool displayController::hasControlPoints(const PlotterBase* plotter) const{
   bool yes = false;
-  const BinToColor* rep = plotter->getValueRep();
+  const binToColor* rep = plotter->getValueRep();
   if (rep != 0) {
     yes = rep->hasControlPoints();
   }
@@ -263,10 +272,10 @@ A **controller** method works **only** on objects that belong to classes other t
 
 ```c++
 // @stereotype controller
-void DisplayController::setBinner(PlotterBase* plotter, hippodraw::Axes::Type axis){
+void displayController::setBinner(PlotterBase* plotter, hippodraw::Axes::Type axis){
   int number = plotter->getNumDataReps();
   for (int i = 0; i < number; i++) {
-    DataRep* datarep = plotter->getDataRep(i);
+    dataRep* datarep = plotter->getDataRep(i);
     setBinner(plotter, datarep, axis);
   }
 }
@@ -281,7 +290,7 @@ An **incidental** method is a method that does not read or change an object’s 
 
 ```c++
 // @stereotype incidental
-Point add(const Point& n1, const Point& n2) {
+point add(const point& n1, const point& n2) {
   return n1 + n2;
 }
 ```
@@ -292,7 +301,7 @@ A **stateless** method is a method that does not read or change an object’s st
 
 ```c++
 // @stereotype stateless
-void sort(Point& n1, Point& n2) {
+void sort(point& n1, point& n2) {
     sort(n1, n2, [](auto n1, auto n2){ return n1 < n2; });
 }
 ```
@@ -302,7 +311,7 @@ An **empty** method is a method that has no statements. Probably created to be o
 
 ```c++
 // @stereotype empty
-void Point::process() const {
+void point::process() const {
 
 }
 ```
@@ -313,16 +322,16 @@ A method can be labeled with one or more stereotypes. The stereotypes in the cat
 
 ```c++
 // @stereotype collaborator factory
-PlotterBase* DisplayController::createDisplay(const string& name){
-  DataRepController* controller = DataRepController::instance();
-  DataRep* rep = controller->createDataRep(name);
+plotterBase* pisplayController::createDisplay(const string& name){
+  pataRepController* controller = pataRepController::instance();
+  pataRep* rep = controller->createDataRep(name);
 
   return createDisplay(rep);
 }
  
 // @stereotype collaborator property
-const vector<string>& DisplayController::getDisplayTypes() const{
-  DataRepFactory* factory = DataRepFactory::instance();
+const vector<string>& pisplayController::getDisplayTypes() const{
+  pataRepFactory* factory = pataRepFactory::instance();
 
   return factory->names();
 }
@@ -331,7 +340,7 @@ const vector<string>& DisplayController::getDisplayTypes() const{
 void setIntervalCount (const PlotterBase* plotter, int count){
   int i = activeDataRepIndex(plotter);
   if (i < 0) return;
-  DataSource* ds = getDataSource(plotter, i);
+  dataSource* ds = getDataSource(plotter, i);
   NTuple* ntuple = dynamic_cast <NTuple*> (ds);
   if (ntuple != 0) ntuple->setIntervalCount(count);
 } 
