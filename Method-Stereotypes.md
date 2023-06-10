@@ -26,7 +26,7 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td style="text-align: center; "><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#property>property</td>
-            <td style="text-align: left;">Returns info about data members</td>
+            <td style="text-align: left;">Returns information about data members</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#void-accessor>void-accessor</td>
