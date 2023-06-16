@@ -72,11 +72,11 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#incidental>incidental</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless (a.k.a incidental or pure stateless)</td>
             <td style="text-align: left;">Does not read/change the object’s state. No calls to other methods of the same class</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>wrapper (a.k.a stateless)</td>
             <td style="text-align: left;">Does not read/change the object’s state. One call to other methods of the same class</td>
         </tr>
          <tr>
@@ -282,25 +282,25 @@ void displayController::setBinner(PlotterBase* plotter, hippodraw::Axes::Type ax
 ```
 
 # Degenerate
-A **degenerate** method is a method that has no use of the object's state. There are three types: incidental, stateless, and empty<sup>[8]</sup>
+A **degenerate** method is a method that has no use of the object's state. There are three types: stateless, wrapper, and empty<sup>[8]</sup>
 
-* ### incidental
+* ### stateless (a.k.a incidental or pure stateless)
 
-An **incidental** method is a method that does not read or change an object’s state directly nor indirectly and does not make calls to other methods of the same class.
+An **stateless** method is a method that does not read or change an object’s state directly nor indirectly and does not make calls to other methods of the same class.
 
 ```c++
-// @stereotype incidental
+// @stereotype stateless
 point add(const point& n1, const point& n2) {
   return n1 + n2;
 }
 ```
 
-* ### stateless
+* ### wrapper (a.k.a stateless)
 
-A **stateless** method is a method that does not read or change an object’s state directly nor indirectly. This method can make one call to other methods of the same class. 
+A **wrapper** method is a method that does not read or change an object’s state directly nor indirectly. This method can make one call to other methods of the same class. 
 
 ```c++
-// @stereotype stateless
+// @stereotype wrapper
 void sort(point& n1, point& n2) {
     sort(n1, n2, [](auto n1, auto n2){ return n1 < n2; });
 }
