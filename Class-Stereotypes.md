@@ -6,12 +6,12 @@ A **class signature** is a frequency distribution of method stereotypes for a cl
 
 A class signature can be presented in two complementary views that highlight the different areas of a class's design: **detailed** and **summarized**.<sup>[1]</sup>
 
-In the **detailed** view, the frequency distribution counts of the stereotypes is given (get, set, controller, etc). The detailed view shows the internal components of a class and its responsibilities in terms of types of methods. It minimizes, to a large degree, interaction with other classes.<sup>[1]</sup>
+In the **detailed** view, the frequency distribution counts for each individual stereotype is given (get, set, controller, etc). The detailed view shows the internal components of a class and its responsibilities in terms of types of methods. It minimizes, to a large degree, interaction with other classes.<sup>[1]</sup>
 
 ![](https://user-images.githubusercontent.com/55710790/234762575-9b4a396c-7f12-4bd2-a78a-878361fab36c.png)<br/>
 *FIGURE 1. Detailed view of two class signatures (from the open source system HippoDraw).<sup>[1]</sup>*
 
-In the **summarized** view, the frequency distribution counts of the stereotype categories is given (accessor, mutator, creational, etc). The summarized view shows the degree of coupling of the class with other classes in the system. It also shows the degree of cohesion within the class iteself. Additionally, parts of the system not yet implemented (degenerate) are shown.<sup>[1]</sup>
+In the **summarized** view, the frequency distribution counts of whole stereotype categories is given (accessor, mutator, creational, etc). The summarized view shows the degree of coupling of the class with other classes in the system. It also shows the degree of cohesion within the class iteself. Additionally, parts of the system not yet implemented (degenerate) are shown.<sup>[1]</sup>
 
 ![](https://user-images.githubusercontent.com/55710790/234762587-3982bd6d-3f8b-4c87-a12b-e44073466c86.png)<br/>
 *FIGURE 2. Summarized view of two class signatures (from the open-source system HippoDraw).<sup>[1]</sup>*
@@ -91,10 +91,9 @@ A given class may have one or more of these stereotypes. For example, a **Bounda
 To determine the stereotypes of classes in a given software system, we start by identifying the method stereotypes. This information is then used to calculate the class signatures. Class stereotypes can then be derived from these class signatures using a set of rules that map the class signatures' characteristics to the class stereotype taxonomy.<sup>[1]</sup>
 
 Notation used in the rules:
-* **{stereotype}** is the set of method stereotypes of the type **stereotype**. For example, **{get}** is a set consisting of methods such as get, get-collaborator, get-incidental, etc.
+* **{stereotype}** is the set of method stereotypes of the type **stereotype**. For example, **{get}** is a set consisting of methods such as get, get collaborator, get incidental, etc.
 
-* **{stereotype category}** is the set of method stereotypes of the category **stereotype category**. For example, **{accessor}** is a set consisting of all accessors (get, set, predicate, etc),  accessors collaborators (get-collaborator, 
-predicate-collaborator, etc) and accessors degenerate (predicate-incidental, voidaccessor-empty, etc). The set **{collaborators}** consists of all the collaborational methods (get-collaborator, set-collaborator, factory-collaborator, etc). Thus, the set {non-collaborators} = {methods} - {collaborators}. 
+* **{stereotype category}** is the set of method stereotypes of the category **stereotype category**. For example, **{accessor}** is a set consisting of all accessors (get, predicate, etc), accessors collaborators (get collaborator, predicate collaborator, etc) and accessors degenerate (predicate stateless, void-accessor empty, etc). The set **{collaborators}** consists of all the collaborational methods (get collaborator, set collaborator, factory collaborator, etc). Thus, the set {non-collaborators} = {methods} - {collaborators}. 
 
 * **{methods}** is the set of all methods in a class.
 
