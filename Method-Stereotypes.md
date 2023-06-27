@@ -317,7 +317,6 @@ void point::process() const {
 ```
 
 # Multiple Stereotypes
-
 A method can be labeled with one or more stereotypes. The stereotypes in the categories Accessor, Mutator, and Creational are known as **primary** stereotypes. The stereotypes in the categories Collaborational and Degenerate can be primary as well as **secondary** stereotypes. A method can only have one primary stereotype and one or more secondary stereotypes. For example, a *set-collaborator* is a method that changes an object of another class.<sup>[8]</sup>
 
 ```c++
