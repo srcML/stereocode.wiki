@@ -28,56 +28,56 @@ Class stereotypes can be classified into the following categories:
     </thead>
     <tbody>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#entity>Entity</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#entity>entity</td>
             <td>Encapsulates data and behavior. Keeper of data model and/or business logic. No controller methods.</td>
         </tr>       
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#minimal-entity>Minimal Entity</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#minimal-entity>minimal-entity</td>
             <td>Special case of Entity. Consists only of get, set, and command methods</td>
         </tr>   
            <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#data-provider>Data Provider</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#data-provider>data-provider</td>
             <td>Encapsulates data and consists mainly of accessor methods</td>
         </tr>       
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#commander>Commander</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#command>command</td>
             <td>Encapsulates behavior and consists mainly of mutator methods</td>
         </tr>   
          <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#boundary>Boundary</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#boundary>boundary</td>
             <td>Communicator with a large percentage of collaborational methods and a low percentage of controller methods. It also doesn't have many factory methods
 </td>
         </tr>       
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#factory>Factory</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#factory>factory</td>
         <td>Creator of objects and has mostly factory methods</td>
         </tr>   
          <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#controller>Controller</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#control>control</td>
         <td>Provides functionality to control external objects. Consists mostly of controller and factory methods</td>
         </tr>   
            <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#pure-controller>Pure Controller</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#pure-control>pure-control</td>
         <td>Special case of controller. Consists only of controller and factory methods</td>
         </tr>       
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#large-class>Large Class</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#large-class>large-class</td>
         <td>Contains a large number of methods that combine multiple roles, such as Data Provider, Commander, Controller, and Factory</td>
         </tr>   
          <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#lazy-class>Lazy Class </td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#lazy-class>lazy-class </td>
         <td>Consists mostly of get, set, and degenerates methods. Occurrence of other methods is low</td>
         </tr>       
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#degenerate-class>Degenerate Class</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#degenerate>degenerate</td>
         <td>Consists mostly of degenerate methods that do not read/write to the object's state
         </tr>  
           <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#data-class>Data Class</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#data-class>data-class</td>
         <td>Consists only of get and set methods
         </tr>  
           <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#small-class>Small Class</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#small-class>small-class</td>
         <td>Consists only of one or two methods
         </tr>  
     </tbody>
@@ -85,7 +85,7 @@ Class stereotypes can be classified into the following categories:
 
 *TABLE 2. Class Stereotype Classification.<sup>[5]</sup>*
 
-A given class may have one or more of these stereotypes. For example, a **Boundary-Data Provider** class consists mostly of accessor and collaborational methods.
+A given class may have one or more of these stereotypes. For example, a **boundary data-provider** class consists mostly of accessor and collaborational methods.
 
 # Rules for Class Stereotype Identification
 To determine the stereotypes of classes in a given software system, we start by identifying the method stereotypes. This information is then used to calculate the class signatures. Class stereotypes can then be derived from these class signatures using a set of rules that map the class signatures' characteristics to the class stereotype taxonomy.<sup>[1]</sup>
@@ -99,8 +99,8 @@ Notation used in the rules:
 
 * **|stereotype|** denotes the cardinality of the set {stereotype}.
 
-### Entity
-To identify the class stereotype **Entity**, the following rules need to be satisfied:
+### entity
+To identify the class stereotype **entity**, the following rules need to be satisfied:
 
 * They contain an accessor besides *get* and a mutator besides *set*<br/>
 {accessors} - {get} ≠ ∅ &<br/>
@@ -112,8 +112,8 @@ To identify the class stereotype **Entity**, the following rules need to be sati
 * They can have factory methods but no controller methods<br/>
 |controller| ≠ 0
 
-### Minimal Entity
-To identify the class stereotype **Minimal Entity**, the following rules need to be satisfied:
+### minimal-entity
+To identify the class stereotype **minimal-entity**, the following rules need to be satisfied:
 
 * The only method stereotypes are get, set, and command/non-void-command <br/>
 {methods} - ({get}∪ {set} ∪ {command} 
@@ -122,8 +122,8 @@ To identify the class stereotype **Minimal Entity**, the following rules need to
 * The ratio of collaborational to non-collaborational methods is 2:1<br/>
 |collaborators| / |non-collaborators| = 2
 
-### Data Provider
-To identify the class stereotype **Data Provider**, the following rules need to be satisfied:
+### data-provider
+To identify the class stereotype **data-provider**, the following rules need to be satisfied:
 
 * It consists mostly of accessors<br/> 
 |accessors| > 2 |mutators| 
@@ -131,8 +131,8 @@ To identify the class stereotype **Data Provider**, the following rules need to 
 * Low control of other classes<br/> 
 |accessors| > 2 (|controller| + |factory|)
 
-### Commander
-To identify the class stereotype **Commander**, the following rules need to be satisfied:
+### command
+To identify the class stereotype **command**, the following rules need to be satisfied:
 
 * It consists mostly of mutators<br/> 
 |mutators| > 2 |accessors| 
@@ -140,8 +140,8 @@ To identify the class stereotype **Commander**, the following rules need to be s
 * Low control of other classes<br/> 
 |mutators| > 2 (|controller| + |factory|)
 
-### Boundary
-To identify the class stereotype **Boundary**, the following rules need to be satisfied:
+### boundary
+To identify the class stereotype **boundary**, the following rules need to be satisfied:
 
 * More collaborators then non-collaborators<br/>
 |collaborators| > |non-collaborators| 
@@ -152,14 +152,14 @@ To identify the class stereotype **Boundary**, the following rules need to be sa
 * Low number of controller methods<br/>
 |controller| < ${1\over3}$ |methods| 
 
-### Factory
-To identify the class stereotype **Factory**, the following rules need to be satisfied:
+### factory
+To identify the class stereotype **factory**, the following rules need to be satisfied:
 
 * It consists mostly of factory methods<br/>
 |factory| > ${2\over3}$ |methods|
  
-### Controller
-To identify the class stereotype **Controller**, the following rules need to be satisfied:
+### control
+To identify the class stereotype **control**, the following rules need to be satisfied:
 
 * High control of other classes<br/>
 |controller| + |factory| > ${2\over3}$ |methods| 
@@ -167,8 +167,8 @@ To identify the class stereotype **Controller**, the following rules need to be 
 * Accessor or mutator are present<br/> 
 |accessors| ≠ 0 ∨ |mutators|≠ 0
 
-### Pure Controller
-To identify the class stereotype **Pure Controller**, the following rules need to be satisfied:
+### pure-controller
+To identify the class stereotype **pure-controller**, the following rules need to be satisfied:
 
 * Only controller and factory methods with no mutator, accessor, or collaborator methods<br/>
 |controller| + |factory| ≠ 0 &<br/>
@@ -177,8 +177,8 @@ To identify the class stereotype **Pure Controller**, the following rules need t
 * There must be at least one controller method<br/> 
 |controller| ≠ 0 
 
-### Large Class
-To identify the class stereotype **Large Class**, the following rules need to be satisfied:
+### large-class
+To identify the class stereotype **large-class**, the following rules need to be satisfied:
 
 * Categories of stereotypes (accessor with mutator) and stereotypes, factory and controller, are approximately in equal proportions<br/>
 ${1\over5}$ |methods| < |accessors| + |mutators|<br/> < ${2\over3}$ |methods|<br/>  & ${1\over5}$ |methods| < |factory| + |controller|<br/> < ${2\over3}$ |methods| 
@@ -194,8 +194,8 @@ ${1\over5}$ |methods| < |accessors| + |mutators|<br/> < ${2\over3}$ |methods|<br
 
 Note that **average** and **stdev** of number of methods are calculated per system. Their default values are 21 and 1 respectively in the stereocode tool.
 
-### Lazy Class
-To identify the class stereotype **Lazy Class**, the following rules need to be satisfied:
+### lazy-class
+To identify the class stereotype **lazy-class**, the following rules need to be satisfied:
 
 * It has to contain get/set methods<br/>
 |get| + |set| ≠ 0 
@@ -206,20 +206,20 @@ To identify the class stereotype **Lazy Class**, the following rules need to be 
 * Occurrence of other stereotypes is low<br/>
 |methods| – (|get| + |set| + |degenerate|) <= ${1\over5}$|methods|
 
-### Degenerate Class
-To identify the class stereotype **Degenerate Class**, the following rules need to be satisfied:
+### degenerate
+To identify the class stereotype **degenerate**, the following rules need to be satisfied:
 
 * It consists of many degenerate methods<br/>
 |degenerate| > ${1\over2}$|methods|
 
-### Data Class
-To identify the class stereotype **Data Class**, the following rules need to be satisfied:
+### data-class
+To identify the class stereotype **data-class**, the following rules need to be satisfied:
 
 * Only the simple accessor/mutators get and set are present<br/>
 |get| + |set| ≠ 0 & |methods| – (|get| + |set|) = 0
 
-### Small Class
-To identify the class stereotype **Small Class**, the following rules need to be satisfied:
+### small-class
+To identify the class stereotype **small-class**, the following rules need to be satisfied:
 
 *  Number of methods in a class is less than 3<br/>
 |methods| < 3 
