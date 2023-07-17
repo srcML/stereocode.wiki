@@ -29,7 +29,7 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td style="text-align: center; "><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#property>property</td>
-            <td style="text-align: left;">Returns non-Boolean value that is not a data member</td>
+            <td style="text-align: left;">Returns non-boolean value that is not a data member</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#void-accessor>void-accessor</td>
@@ -90,7 +90,7 @@ TABLE 1. Taxonomy of Method Stereotypes.<sup>[2]</sup>
 
 
 # Structural Accessors
-A **structural accessor** is a read-only method that returns information about the state of an object. An accessor method does not modify or change the state of the object, that is, it keeps the data members as it. There are four types: get, predicate, property, and void-accessor.<sup>[1]</sup>
+A **structural accessor** is a read-only method that returns information about the state of an object. An accessor method does not modify or change the state of the object, that is, it keeps the data members as it. There are five types: get, non-const-get, predicate, property, and void-accessor.<sup>[1]</sup>
 
 * ### get
 
@@ -206,7 +206,7 @@ bool draw(int x, int y);
 
 * ### non-void-command
 
-A **non-void-command** method is a mutator that modifies the state of an object in a complex way and returns a non-Boolean value.
+A **non-void-command** method is a mutator that modifies the state of an object in a complex way and returns a non-boolean value.
 
 ```c++
 // @stereotype non-void-command
