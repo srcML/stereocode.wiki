@@ -21,7 +21,7 @@ Method stereotypes can be classified into five main categories depending on the 
             <td rowspan=2 style="text-align: left;">Returns a data member</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>non-const-get</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>non-const-get (C++)</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>predicate</td>
@@ -102,7 +102,7 @@ bool dataSource::isNull() const{
    return m_is_null;
 }
 
-// @stereotype non-const-get
+// @stereotype get
 const string& dataSource::getName() const; 
     return m_ds_name;
 }
