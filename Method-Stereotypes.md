@@ -72,11 +72,11 @@ Method stereotypes can be classified into five main categories depending on the 
         </tr>
         <tr>
             <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless (a.k.a incidental or pure stateless)</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless-aka-incidental-or-pure-stateless>stateless (a.k.a incidental or pure stateless)</td>
             <td style="text-align: left;">Does not read/change the object’s state. No calls to other methods of the same class</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>wrapper (a.k.a stateless)</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#wrapper-aka-stateless>wrapper (a.k.a stateless)</td>
             <td style="text-align: left;">Does not read/change the object’s state. One call to other methods of the same class</td>
         </tr>
          <tr>
@@ -90,7 +90,7 @@ TABLE 1. Taxonomy of Method Stereotypes.<sup>[2]</sup>
 
 
 # Structural Accessors
-A **structural accessor** is a read-only method that returns information about the state of an object. An accessor method does not modify or change the state of the object, that is, it keeps the data members as it. There are five types: get, non-const-get, predicate, property, and void-accessor.<sup>[1]</sup>
+A **structural accessor** is a read-only method that returns information about the state of an object. An accessor method does not modify or change the state of the object, that is, it keeps the data members as it. There are four types: get, predicate, property, and void-accessor.<sup>[1]</sup>
 
 * ### get
 
@@ -107,7 +107,7 @@ const string& dataSource::getName() const;
     return m_ds_name;
 }
 ```
-* ### non-const-get
+* ### non-const-get (C++)
 
 A **non-const-get** method is a **get** method that is not constant. 
 
@@ -120,7 +120,7 @@ std::vector<int> dataSource::getValues(){
 
 * ### predicate
 
-A **predicate** method is an accessor that computes a Boolean value from the data member(s) and returns it.
+A **predicate** method is an accessor that computes a Boolean value using data member values and returns it.
 
 ```c++
 // @stereotype predicate 
@@ -286,7 +286,7 @@ A **degenerate** method is a method that has no use of the object's state. There
 
 * ### stateless (a.k.a incidental or pure stateless)
 
-An **stateless** method is a method that does not read or change an object’s state directly nor indirectly and does not make calls to other methods of the same class.
+A **stateless** method is a method that does not read or change an object’s state directly nor indirectly and does not make calls to other methods of the same class.
 
 ```c++
 // @stereotype stateless
