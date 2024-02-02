@@ -56,18 +56,18 @@ Method stereotypes can be classified into five main categories depending on the 
             <td rowspan=2 style="text-align: left;">Performs a complex change to the object’s state.</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#non-void-command>non-void-command</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#command>non-void-command</td>
         </tr>
         <tr>
             <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#creational>Creational</td>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#constructor-copy-constructor--destructor>constructor</td>
+            <td style="text-align: center;"><a>constructor</td>
             <td rowspan=4 style="text-align: left;">Creates and/or destroys objects</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#constructor-copy-constructor--destructor>copy-constructor</td>
+            <td style="text-align: center;"><a>copy-constructor</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#constructor-copy-constructor--destructor>destructor</td>
+            <td style="text-align: center;"><a>destructor</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#factory>factory</td>
