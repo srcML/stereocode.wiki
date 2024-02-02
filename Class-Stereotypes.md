@@ -1,21 +1,5 @@
 A **class stereotype** is a simple description of the role of a class in a software system. Class stereotypes can be useful for a variety of software maintenance and evolution tasks. For example, class stereotype information can give clues on how different classes are interacting with each other.<sup>[1]</sup>
 
-# Class Signatures
-
-A **class signature** is a frequency distribution of method stereotypes for a class. It can be used to derive the class's stereotype.
-
-A class signature can be presented in two complementary views that highlight the different areas of a class's design: **detailed** and **summarized**.<sup>[1]</sup>
-
-In the **detailed** view, the frequency distribution counts for each individual stereotype is given (get, set, controller, etc). The detailed view shows the internal components of a class and its responsibilities in terms of types of methods. It minimizes, to a large degree, interaction with other classes.<sup>[1]</sup>
-
-![](https://user-images.githubusercontent.com/55710790/234762575-9b4a396c-7f12-4bd2-a78a-878361fab36c.png)<br/>
-*FIGURE 1. Detailed view of two class signatures (from the open source system HippoDraw).<sup>[1]</sup>*
-
-In the **summarized** view, the frequency distribution counts of whole stereotype categories is given (accessor, mutator, creational, etc). The summarized view shows the degree of coupling of the class with other classes in the system. It also shows the degree of cohesion within the class iteself. Additionally, parts of the system not yet implemented (degenerate) are shown.<sup>[1]</sup>
-
-![](https://user-images.githubusercontent.com/55710790/234762587-3982bd6d-3f8b-4c87-a12b-e44073466c86.png)<br/>
-*FIGURE 2. Summarized view of two class signatures (from the open-source system HippoDraw).<sup>[1]</sup>*
-
 # Taxonomy of Class Stereotypes
 Class stereotypes can be classified into the following categories:
 
@@ -79,6 +63,11 @@ Class stereotypes can be classified into the following categories:
           <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#small-class>small-class</td>
         <td>Consists only of one or two methods
+        </tr>  
+        </tr>  
+          <tr>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#empty>empty</td>
+        <td>Has no methods
         </tr>  
     </tbody>
 </table>
@@ -224,15 +213,11 @@ To identify the class stereotype **small-class**, the following rules need to be
 *  Number of methods in a class is less than 3<br/>
 |methods| < 3 
 
-![](https://user-images.githubusercontent.com/55710790/234762018-7ee7d1fb-1724-4be9-bff7-08b56abcfe62.png)<br/>
-*FIGURE 3. Class stereotypes and their signatures (from the open source system HippoDraw).<sup>[1]</sup>*
+### empty
+To identify the class stereotype **empty**, the following rules need to be satisfied:
 
-# Stereocode Tool
-**Stereocode** is a tool that is used to statically analyze and re-document all the methods and classes with stereotype information. The information is added as a comment to the source code.<sup>[2]</sup>
-
-The stereocode tool is based on the srcML infrastructure (srcML.org). srcML (srouce M L) is an XML representation for source code. The stereocode tool takes the XML representation of a source code as input and computes the stereotypes of all methods and classes using static analysis and XPath, which is used to address locations in XML.<sup>[1]</sup>
-
-The stereocode tool is fast and efficient. It can identify and re-document big projects in minutes.
+*  Number of methods in a class is 0<br/>
+|methods| = 0 
 
 
 # References
