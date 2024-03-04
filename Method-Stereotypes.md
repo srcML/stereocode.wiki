@@ -75,7 +75,7 @@ Method stereotypes can be classified into five main categories depending on the 
         <tr>
             <td rowspan=2  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#collaborational>Collaborational</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#collaborator>collaborator</td>
-            <td style="text-align: left;">Works with objects belonging to classes other than itself. Changes the state of the current object</td>
+            <td style="text-align: left;">Works with objects belonging to classes other than itself</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#controller>controller</td>
@@ -615,7 +615,7 @@ public void printStackTrace(PrintStream s) {
 ```
 * ### controller
 
-A **controller** method works **only** on objects that belong to classes other than itself.
+A **controller** method works on objects that belong to classes other than itself. These objects are usually passed as parameters, created as local variables, or accessed indirectly through a pointer/reference from some data member. Unlike the collaborator, a controller method only changes the state of external objects.
 
 Examples for C++:
 ```c++
