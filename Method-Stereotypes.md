@@ -6,7 +6,7 @@ Some uses of method stereotype information include determining the stereotypes o
 
 # Taxonomy of Method Stereotypes
 
-Method stereotypes can be classified into five main categories depending on the role of a method:
+Method stereotypes can be classified into five main categories depending on the role of a method. It is worth noting that a method can be labeled with one or more stereotypes from each category.
 
 <table>
     <thead>
@@ -18,34 +18,22 @@ Method stereotypes can be classified into five main categories depending on the 
     </thead>
     <tbody>
         <tr>
-            <td rowspan=8  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#structural-accessors>Structural Accessor</td>
+            <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#structural-accessors>Structural Accessor</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#get>get</td>
-            <td rowspan=2 style="text-align: left;">Returns a data member</td>
-        </tr>
-        <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#get>non-const-get (C++)</td>
+            <td rowspan=1 style="text-align: left;">Returns a data member</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>predicate</td>
-            <td rowspan=2 style="text-align: left;">Returns Boolean value that is not a data member</td>
-        </tr>
-        <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#predicate>non-const-predicate (C++)</td>
+            <td rowspan=1 style="text-align: left;">Returns Boolean value that is not a data member</td>
         </tr>
         <tr>
             <td style="text-align: center; "><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#property>property</td>
-            <td rowspan=2 style="text-align: left;">Returns non-boolean value that is not a data member</td>
+            <td rowspan=1 style="text-align: left;">Returns non-boolean value that is not a data member</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#property>non-const-property (C++)</td>
-        </tr>        
-        <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#accessor>accessor</td>
-            <td rowspan=2 style="text-align: left;">Returns information about data members through parameters</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#void-accessor>void-accessor</td>
+            <td rowspan=1 style="text-align: left;">Returns information about data members through parameters</td>
         </tr>   
-        <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#accessor>non-const-accessor (C++)</td>
-        </tr>
         <tr>
             <td rowspan=3  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#structural-mutators>Structural Mutator</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#set>set</td>
@@ -73,22 +61,28 @@ Method stereotypes can be classified into five main categories depending on the 
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#factory>factory</td>
         </tr>
         <tr>
-            <td rowspan=2  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#collaborational>Collaborational</td>
+            <td rowspan=3  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#collaborational>Collaborational</td>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#collaborator>collaborator</td>
-            <td style="text-align: left;">Works with objects belonging to classes other than itself</td>
+            <td style="text-align: left;">Works with objects belonging to 
+classes other than itself (parameter, local variable, data member, or return value)
+</td>
         </tr>
         <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#controller>controller</td>
-            <td style="text-align: left;">Works with objects belonging to classes other than itself. Changes only an external object’s state (not this)</td>
+            <td style="text-align: left;">Changes only an external object’s state (not this)</td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#wrapper>wrapper</td>
+            <td style="text-align: left;">Does not change an object’s state. Has at least one free function call</td>
         </tr>
         <tr>
             <td rowspan=4  style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#degenerate>Degenerate</td>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless-aka-incidental-or-pure-stateless>stateless (a.k.a incidental or pure stateless)</td>
-            <td style="text-align: left;">Does not read or change an object’s state directly nor indirectly. Has no calls of any type</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#incidental>incidental</td>
+            <td style="text-align: left;">Does not read/change an object’s state. Has no calls</td>
         </tr>
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#wrapper-aka-stateless>wrapper (a.k.a stateless)</td>
-            <td style="text-align: left;">Does not read or change an object’s state directly. Has one call of any type</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#stateless>stateless</td>
+            <td style="text-align: left;">Does not read/change an object’s state. Has at least one call to other class methods or to a free function</td>
         </tr>
          <tr>
             <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Method-Stereotypes#empty>empty</td>
@@ -105,9 +99,7 @@ A **structural accessor** is a method that returns information about the state o
 
 * ### get
 
-A **get** is a method returns the value of some data member (field or attribute).
-
-A **non-const-get** method (C++ only) is a **get** method that is not constant. 
+A **get** is a method returns the value of some data member
 
 Examples for C++:
 ```c++
@@ -119,11 +111,6 @@ double AxisModelBase::getTickStep() const {
 // @stereotype get
 bool RootBranch::isUseable() const {
   return m_useable;
-}
-
-// @stereotype non-const-get
-std::list<std::string>& XmlController::getMissingTuples( ) {
-  return m_missing_tuples;
 }
 ```
 Examples for C#:
@@ -142,12 +129,6 @@ internal string Namespace
         return this.nameSpace;
     }
 }
-
-// @stereotype get
-internal int Buffercapacity() 
-{
-    return _capacity;
-}
 ```
 
 Examples for Java:
@@ -155,11 +136,6 @@ Examples for Java:
 // @stereotype get
 public final boolean isTimeout() {
     return timeout;
-}
-
-// @stereotype get
-public static boolean isLockdown() {
-    return lockdown;
 }
 
 // @stereotype get
@@ -172,8 +148,6 @@ long cachedEventCount() {
 
 A **predicate** is a method that computes a Boolean value using data member values and returns it.
 
-A **non-const-predicate** method (C++ only) is a **predicate** method that is not constant. 
-
 Examples for C++:
 ```c++
 // @stereotype predicate 
@@ -185,12 +159,6 @@ bool RootBranch::isMultiDimensional() const {
 bool RepBase::isSelected() const {
   return m_desel == false;
 }
-
-// @stereotype non-const-predicate 
-bool QtFileDialog::isDocSuffix(const std::string & suffix ) {
-  return suffix == s_doc_suffix || suffix == ".xml";
-}
-
 ```
 
 Examples for C#:
@@ -199,12 +167,6 @@ Examples for C#:
 internal bool IsPassThruObjectNeeded() 
 {
     return (_passThru) && (!this.DidUserSuppressTheOperation) && (!this.JobHadErrors);
-}
-
-// @stereotype predicate
-internal bool IsInsideCatchBlock(int index)
-{
-    return index >= HandlerStartIndex && index < HandlerEndIndex;
 }
 
 // @stereotype predicate
@@ -225,18 +187,13 @@ internal bool HostInNestedPrompt()
 Examples for Java:
 ```java
 // @stereotype predicate
-public boolean isCancelled() {
-    return get() == CANCELLED;
+public boolean hasThrowable() {
+    return done && error != null;
 }
 
 // @stereotype predicate
-public final boolean isEmpty() {
-    return get() != FUSED_READY;
-}
-
-// @stereotype predicate
-public final boolean isDisposed() {
-    return get() == DISPOSED;
+public boolean isOnComplete() {
+    return value == null;
 }
 ```
 
@@ -244,57 +201,38 @@ public final boolean isDisposed() {
 
 A **property** is a method that returns information (not Boolean) about an object using data member values.
 
-A **non-const-property** method (C++ only) is a **property** method that is not constant. 
 
 ```c++
-// @stereotype property
-inline double calcRed(double value) const {
-    if(m_parms[SIGMA] == 0.0) {
-      Erfc* p = const_cast<Erfc*>(this);
-      p->m_parms[SIGMA] = 0.0001;
-    }
-    return (value - m_parms[MEAN])/m_parms[SIGMA];
-}
-
 // @stereotype property
 double Range::fraction(double value) const {
   return (value - m_min)/(m_max - m_min);
 }
 
-// @stereotype non-const-property
-size_t count() { 
-    return count_ + this->size();
+// @stereotype property
+inline double Range::length() const {
+  return (m_max - m_min);
 }
 ```
 
 Examples for C#:
 ```c#
 // @stereotype property
-internal int ColumnFromOffset(int offset)
+public override string ToString()
 {
-    return offset - _lineStartMap[LineFromOffset(offset) - 1] + 1;
+    return "LoadObject(" + (_value ?? "null") + ")";
 }
 
 // @stereotype property
-public override int Peek()
+internal int GetSessionsCount()
 {
-    if (_charCount == 0)
-    {
-        if (RefillCharBuffer() == -1)
-        {
-            return -1;
-        }
-    }
-    return (int)_charBuff[_charCount - 1];
+    return this.curCimSessionsById.Count;
 }
-
 ```
 Examples for Java:
 ```java
 // @stereotype property
-static int mix(int x) {
-    final int h = x * INT_PHI;
-    return h ^ (h >>> 16);
+public final int requestFusion(int mode) {
+    return mode & ASYNC;
 }
 
 // @stereotype property
@@ -303,29 +241,19 @@ int calcElementOffset(long index) {
 }
 ```
 
-* ### accessor
+* ### void-accessor
 
-An **accessor** is a method that returns information about an object through a parameter. This covers the more general case where the method could return information about the attributes using the parameters and the method return.
-
-A **non-const-accessor** method (C++ only) is a **accessor** method that is not constant. 
+A **void-accessor** is a method that returns information about an object through a parameter. 
 
 Examples for C++:
 ```c++
-// @stereotype accessor
-virtual void next_bytes(uint8_t* buffer, size_t buffer_size) const {
-    if (buffer == nullptr) throw argument_null_exception(current_stack_frame_);
-    for (size_t index = 0; index < buffer_size; index++)
-        buffer[index] = next<uint8_t>(0, std::numeric_limits<uint8_t>::max());
+void NumArrayTuple::fillShape(std::vector<intptr_t>& shape, unsigned int column ) const {
+  shape.clear ();
+  numeric::array na = getNumArray ( column );
+  shape = num_util::shape ( na );
 }
 
-// @stereotype accessor
-void DoGetClientSize(int* width, int* height) const override {
-  wxStaticBox::DoGetSize(width, height);
-  *width = *width - GetClientAreaOrigin().x - inner_margin;
-  *height = *height - GetClientAreaOrigin().y - inner_margin;
-}
-
-// @stereotype non-const-accessor
+// @stereotype void-accessor
 inline void visible_cells(int& r1, int& r2, int& c1, int& c2) {
     r1 = toprow;
     r2 = botrow;
@@ -336,24 +264,17 @@ inline void visible_cells(int& r1, int& r2, int& c1, int& c2) {
 
 Examples for C#:
 ```c#
-// @stereotype accessor
+// @stereotype void-accessor
 internal bool IsFuzzyMatch(string candidate, string pattern, out int score)
 {
     score = GetDamerauLevenshteinDistance(candidate, pattern);
     return score <= MinimumDistance;
 }
-
-// @stereotype accessor
-public static string GetMissingEventMessage(out int parameterCount)
-{
-    parameterCount = 1;
-    return MissingEventIdResourceName;
-}
 ```
 
 Examples for Java:
 ```java
-// @stereotype accessor
+// @stereotype void-accessor
 void dequantize(int[] dataUnit, int iComp) {
 	int[] qTable = quantizationTables[frameComponents[componentIds[iComp]][TQI]];
 	for (int i = 0; i < dataUnit.length; i++) {
@@ -425,75 +346,41 @@ A **command** method is a mutator that modifies the state of an object in a comp
 Examples for C++:
 ```c++
 // @stereotype command
-void Cursor::_RedrawCursor() noexcept {
-    if (IsOn() && !IsConversionArea()) {
-        if (_fDeferCursorRedraw) {
-            _fHaveDeferredCursorRedraw = true;
-        }
-        else {
-            _RedrawCursorAlways();
-        }
-    }
-}
-
-// @stereotype non-void-command
-basic_memory_buffer& operator=(basic_memory_buffer&& other) FMT_NOEXCEPT {
-    FMT_ASSERT(this != &other, "");
-    deallocate();
-    move(other);
-    return *this;
+void DataSource::copyPrivate(const DataSource& other) {
+  m_ds_name = other.m_ds_name;
+  m_is_null = other.m_is_null;
+  m_labels = other.m_labels;
+  m_shape = other.m_shape;
+  m_title = other.m_title;
 }
 ```
 
 Examples for C#:
 ```c#
-// @stereotype command
-private void WriteNameAttribute(string value)
+public uint MaxEnvelopeSizeKB
 {
-    Dbg.Assert(!string.IsNullOrEmpty(value), "Caller should validate the parameter");
-    WriteAttribute(
-        SerializationStrings.NameAttribute,
-        EncodeString(value));
-}
-
-// @stereotype non-void-command
-private static ulong ConvertToUlong(double val)
-{
-    if (val < 0)
+    // @stereotype non-void-command
+    set
     {
-        long lValue = LanguagePrimitives.ConvertTo<long>(val);
-        return unchecked((ulong)lValue);
+        maxenvelopesizekb = value;
+        maxenvelopesizekbSet = true;
+        base.SetParameter(value, nameMaxEnvelopeSizeKB);
     }
-
-    return LanguagePrimitives.ConvertTo<ulong>(val);
 }
+
 ```
 
 Examples for Java:
 ```java
 // @stereotype command
-public final void subscribe(@NonNull CompletableObserver observer) {
-    Objects.requireNonNull(observer, "observer is null");
-    try {
-        observer = RxJavaPlugins.onSubscribe(this, observer);
-        Objects.requireNonNull(observer, "The RxJavaPlugins.onSubscribe hook returned a null CompletableObserver. Please check the handler provided to RxJavaPlugins.setOnCompletableSubscribe for invalid null returns. Further reading: https://github.com/ReactiveX/RxJava/wiki/Plugins");
-        subscribeActual(observer);
-    } catch (NullPointerException ex) { 
-        throw ex;
-    } catch (Throwable ex) {
-        Exceptions.throwIfFatal(ex);
-        RxJavaPlugins.onError(ex);
-        throw toNpe(ex);
-    }
+public void setup() {
+    flowable = Flowable.just(1);
+    observable = Observable.just(1);
+    single = Single.just(1);
+    maybe = Maybe.just(1);
+    completable = Completable.complete();
 }
 
-// @stereotype non-void-command
-public static <@NonNull T> Observable<T> mergeDelayError(
-        @NonNull ObservableSource<? extends T> source1, @NonNull ObservableSource<? extends T> source2) {
-    Objects.requireNonNull(source1, "source1 is null");
-    Objects.requireNonNull(source2, "source2 is null");
-    return fromArray(source1, source2).flatMap((Function)Functions.identity(), true, 2);
-}
 ```
 
 * ### factory
@@ -502,47 +389,28 @@ A **factory** method is a creational method that creates an object and returns i
 
 Examples for C++:
 ```c++
-// @stereotype factory
+// @stereotype factory stateless
 CutRangeRep* CutRangeRep::clone() {
   return new CutRangeRep(*this);
 }
 
-// @stereotype factory
-CompositePlotter* CompositePlotter::clone () {
-  return new CompositePlotter(*this);
-}
 ```
 
 Examples for C#:
 ```c#
-// @stereotype factory
-protected CimSessionProxy CreateCimSessionProxy(CimSessionProxy originalProxy, bool passThru)
+// @stereotype factory stateless
+public LocalGroup Clone()
 {
-    CimSessionProxy proxy = new CimSessionProxySetCimInstance(originalProxy, passThru);
-    this.SubscribeEventAndAddProxytoCache(proxy);
-    return proxy;
-}
-
-// @stereotype factory
-internal static PSTraceSource GetNewTraceSource(string name, string description, bool traceHeaders)
-{
-    ArgumentException.ThrowIfNullOrEmpty(name);
-    string fullName = name;
-    PSTraceSource result = new PSTraceSource(fullName, name, description, traceHeaders);s
-    return result;
+    return new LocalGroup(this);
 }
 ```
 
 Examples for Java:
 ```
-// @stereotype factory
-public final Completable cache() {
-    return RxJavaPlugins.onAssembly(new CompletableCache(this));
-}
-
-// @stereotype factory
-public static <T> UnicastSubject<T> create(boolean delayError) {
-    return new UnicastSubject<>(bufferSize(), null, delayError);
+// @stereotype factory wrapper stateless
+public Processor<Integer, Integer> createIdentityProcessor(int bufferSize) {
+    UnicastProcessor<Integer> up = UnicastProcessor.create();
+    return new RefCountProcessor<>(up);
 }
 ```
 
@@ -551,126 +419,127 @@ public static <T> UnicastSubject<T> create(boolean delayError) {
 
 * ### collaborator
 
-A **collaborator** method works on objects that belong to classes other than itself. These objects are usually passed as parameters, created as local variables, or accessed indirectly through a pointer/reference from some data member.
+A **collaborator** method works on objects that belong to classes other than itself. These objects are usually passed as parameters, created as local variables, or accessed through some data member(s).
 
 Examples for C++:
 ```c++
 // @stereotype collaborator
-template<typename T>
-void copy_to(T* other) const
-{
-    other->group(group_);
-    other->required(required_);
-    other->ignore_case(ignore_case_);
-    other->ignore_underscore(ignore_underscore_);
-    other->configurable(configurable_);
-    other->disable_flag_override(disable_flag_override_);
-    other->delimiter(delimiter_);
-    other->always_capture_default(always_capture_default_);
-    other->multi_option_policy(multi_option_policy_);
+void DisplayController::fixLogIfBinned ( const PlotterBase* plotter, DataRep* rep ) const {
+  setBinner ( plotter, rep, Axes::X );
+  setBinner ( plotter, rep, Axes::Y );
 }
 
-// @stereotype collaborator
-inline std::string Formatter::make_positionals(const App* app) const
-{
-    std::vector<const Option*> opts =
-        app->get_options([](const Option* opt) { return !opt->get_group().empty() && opt->get_positional(); });
-
-    if (opts.empty())
-        return std::string();
-
-    return make_group(get_label("Positionals"), true, opts);
-}
 ```
 
 Examples for C#:
 ```c#
-// @stereotype collaborator
-private void OnNotifyPropertyChanged(string propertyName)
+// @stereotype property collaborator
+private LineOutput InstantiateLineOutputInterface()
 {
-    PropertyChangedEventHandler handler = this.PropertyChanged;
-    if (handler != null)
-    {
-        handler(this, new PropertyChangedEventArgs(propertyName));
-    }
-}
-
-// @stereotype collaborator
-protected virtual void NotifyFilterExpressionChanged()
-{
-    EventHandler eh = this.FilterExpressionChanged;
-    if (eh != null)
-    {
-        eh(this, new EventArgs());
-    }
+    PrinterLineOutput printOutput = new(_printerName);
+    return (LineOutput)printOutput;
 }
 ```
 
 Examples for Java:
 ```java
-// @stereotype collaborator
-public void printStackTrace(PrintStream s) {
-    printStackTrace(new WrappedPrintStream(s));
-}
-```
-* ### controller
-
-A **controller** method works on objects that belong to classes other than itself. These objects are usually passed as parameters, created as local variables, or accessed indirectly through a pointer/reference from some data member. Unlike the collaborator, a controller method only changes the state of external objects.
-
-Examples for C++:
-```c++
-// @stereotype controller
-inline std::string Formatter::make_option_name(const Option* opt, bool is_positional) const
-{
-    if (is_positional)
-        return opt->get_name(true, false);
-
-    return opt->get_name(false, true);
-}
-
-// @stereotype controller
-bool operator()(const Font& lhs, const Font& rhs) const
-{
-    return lhs.LocalizedName() < rhs.LocalizedName();
-}
-```
-
-Examples for C#:
-```c#
-// @stereotype controller
-private void ViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
-{
-    if (e.PropertyName == "Zoom")
-    {
-        HelpWindowSettings.Default.HelpZoom = this.viewModel.Zoom;
-    }
-}
-
-```
-
-Examples for Java:
-```java
-// @stereotype controller
+// @stereotype command collaborator
 public void flowFlatMapIterable1(Blackhole bh) {
     flowFlatMapIterable1.subscribe(new PerfConsumer(bh));
 }
 ```
+* ### controller
 
-# Degenerate
-A **degenerate** method is a method that has no use of the object's state. There are three types: stateless, wrapper, and empty<sup>[8]</sup>
-
-* ### stateless (a.k.a incidental or pure stateless)
-
-A **stateless** method is a method that does not read or change an object’s state directly nor indirectly and does not make calls to other methods of the same class.
+A **controller** method only changes the state of external objects.
 
 Examples for C++:
 ```c++
-// @stereotype stateless
-point add(const point& n1, const point& n2) {
-  return n1 + n2;
+// @stereotype controller
+void BinnerAxisXML::setAttributes(XmlElement* tag, const BinnerAxis& binner ) {
+  const string & type = binner.name();
+  tag->setAttribute ( m_type, type );
+
+  const Range & range = binner.getRange ();
+  double high = range.high();
+  double low = range.low ();
+
+  tag->setAttribute ( m_high, high );
+  tag->setAttribute ( m_low, low );
+
+  double width = binner.getBinWidth ();
+  tag->setAttribute ( m_width, width );
+}
+```
+
+Examples for C#:
+```c#
+// @stereotype controller
+public void TestClearContent()
+{
+    FileSystemProvider fileSystemProvider = new FileSystemProvider();
+    ProviderInfo providerInfoToSet = GetProvider();
+    fileSystemProvider.SetProviderInformation(providerInfoToSet);
+    fileSystemProvider.Context = new CmdletProviderContext(GetExecutionContext());
+    fileSystemProvider.ClearContent(testPath);
+    Assert.Empty(File.ReadAllText(testPath));
 }
 
-// @stereotype stateless
+```
+
+Examples for Java:
+```java
+// @stereotype controller
+void subscribe(Flowable<Integer> f, Blackhole bh) {
+    PerfAsyncConsumer consumer = new PerfAsyncConsumer(bh);
+    f.subscribe(consumer);
+    consumer.await(count);
+}
+```
+
+* ### wrapper
+
+A **wrapper** method does not change an object’s state and has at least one free function call.
+
+Examples for C++:
+
+```c++
+void OpenGLWindow::flush()
+{
+  glFinish();
+  glXSwapBuffers(m_display,m_window);
+}
+```
+
+Examples for C#:
+```c#
+// @stereotype controller
+protected virtual void Dispose(bool disposing)
+{
+    if (disposing)
+    {
+        File.Delete(testPath);
+    }
+}
+
+```
+
+Examples for Java:
+```java
+public void onSubscribe(@NonNull Disposable d) {
+    DisposableHelper.setOnce(upstream, d);
+}
+```
+
+# Degenerate
+A **degenerate** method is a method that has no use of the object's state. There are three types: incidental, stateless, and empty<sup>[8]</sup>
+
+* ### incidental
+
+An **incidental** method is a method that does not read or change an object’s state and has no calls. 
+
+Examples for C++:
+```c++
+// @stereotype incidental
 bool NTupleChiSqFCN::needsIntegrated() const {
   return false;
 }
@@ -679,87 +548,70 @@ bool NTupleChiSqFCN::needsIntegrated() const {
 
 Examples for C#:
 ```c#
-// @stereotype stateless
+// @stereotype incidental
 protected override string GetSourceObjectEventName()
 {
     return "CimIndicationArrived";
-}
-
-// @stereotype stateless
-private static string GetPipePath(string pipeName)
-{
-    // Platform is a static class
-    if (Platform.IsWindows)
-    {
-        return $@"\\.\pipe\{pipeName}";
-    }
-    
-    // Path is a static class
-    return $@"{Path.GetTempPath()}CoreFxPipe_{pipeName}";
 }
 ```
 
 Examples for Java:
 ```java
-// @stereotype stateless
+// @stereotype incidental
 public long maxElementsFromPublisher() {
     return 1;
 }
-
-// @stereotype stateless
-public void cleanup() {
-  // Scheduler is a static field defined in a different class that is not inherited
-  Scheduler.IS_DRIFT_USE_NANOTIME = false;
-}
 ```
 
-* ### wrapper (a.k.a stateless)
+* ### stateless
 
-A **wrapper** method is a method that does not read or change an object’s state directly. This method can have one call of any kind (method call, function call, or a constructor call)
+A **stateless** method is a method that does not read or change an object’s state directly. This method has at least one call to other class methods or to a free function.
 
 Examples for C++:
 ```c++
-// @stereotype wrapper
+// @stereotype wrapper stateless
 virtual double errorDef () const {
     return up();
 }
 
-// @stereotype wrapper
-bool _isConnected() const noexcept {
-    // ConnectionState is an enum
-    return _isStateOneOf(ConnectionState::Connected);
-}
 ```
 
 Examples for C#:
 ```c#
-// @stereotype wrapper
+// @stereotype wrapper stateless
 public override void EnterNestedPrompt()
 {
     EnterNestedPrompt(null);
 }
 
-// @stereotype wrapper
-public override void WriteDebugLine(string message)
-{
-    // message is not a field
-    WriteDebugLineHelper(message);
-}
-
 ```
 
 Examples for Java:
 ```java
-// @stereotype wrapper
-public void simpleOneLessAsyncLoop() {
-    for (int i = 0; i < 200; i++) {
-        simpleOneLessAsync();
-    }
-}
+// @stereotype wrapper stateless
+public void successDetaches() throws Exception {
+    Disposable d = Disposable.empty();
+    final WeakReference<Disposable> wr = new WeakReference<>(d);
 
-// @stereotype wrapper
-public void onComplete() {
-    countDown();
+    TestObserver<Integer> to = new Maybe<Integer>() {
+        @Override
+        protected void subscribeActual(MaybeObserver<? super Integer> observer) {
+            observer.onSubscribe(wr.get());
+            observer.onSuccess(1);
+            observer.onSuccess(2);
+        };
+    }
+    .onTerminateDetach()
+    .test();
+
+    d = null;
+
+    System.gc();
+    Thread.sleep(200);
+
+    to.assertResult(1);
+
+    assertNull(wr.get());
 }
 ```
 
@@ -793,53 +645,6 @@ public void onSubscribe(Disposable d)
 }
 ```
 
-
-
-# Multiple Stereotypes
-A method can be labeled with one or more stereotypes from each category.
-
-Examples for C++:
-```c++
-// @stereotype non-void-command factory collaborator
-plotterBase* displayController::createDisplay(const string& name){
-  dataRepController* controller = dataRepController::instance();
-  dataRep* rep = controller->createDataRep(name);
-
-  return createDisplay(rep);
-}
-```
-
-Examples for C#:
-```c#
-// @stereotype non-void-command collaborator
-public static int Main(string[] args)
-{
-    using (PowerShell ps = PowerShell.Create())
-    {
-        Console.WriteLine("\nEvaluating 'Get-Command Write-Output' in PS Core Runspace\n");
-        var results = ps.AddScript("Get-Command Write-Output").Invoke();
-        Console.WriteLine(results[0].ToString());
-
-        ps.Commands.Clear();
-
-        Console.WriteLine("\nEvaluating '([S.M.A.ActionPreference], [S.M.A.AliasAttribute]).FullName' in PS Core Runspace\n");
-        results = ps.AddScript("([System.Management.Automation.ActionPreference], [System.Management.Automation.AliasAttribute]).FullName").Invoke();
-        foreach (dynamic result in results)
-        {
-            Console.WriteLine(result.ToString());
-        }
-    }
-
-    return 0;
-}
-```
-Examples for Java:
-```java
-// @stereotype factory controller wrapper
-public static <T> Predicate<T> equalsWith(T value) {
-    return new EqualsPredicate<>(value);
-}
-```
 # References
 [1] Dragan, N., Collard, M. L., & Maletic, J. I. (2006, September). Reverse engineering method stereotypes. In 2006 22nd IEEE International Conference on Software Maintenance (pp. 24-34). IEEE.
 
