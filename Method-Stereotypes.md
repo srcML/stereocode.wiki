@@ -1,8 +1,8 @@
 # What is a Method Stereotype?
 
-A **method stereotype** is a concise high-level description of the role of a method in a software system. It is a simple form of documentation that is used to provide additional information about the behavioral aspects and responsibilities of a method. Method stereotype information can be used to lay the foundation of more sophisticated forms of documentations and design recovery.<sup>[1][2]</sup>
+A **method stereotype** is a concise high-level description of the role of a method in a software system. It is a simple form of documentation that is used to provide additional information about the behavioral aspects and responsibilities of a method. Method stereotype information can be used to lay the foundation of more sophisticated forms of documentations and design recovery <sup>[1][2]</sup>.
 
-Some uses of method stereotype information include determining the stereotypes of classes,<sup>[5]</sup> improving the precision of metrics calculations,<sup>[1]</sup> measuring the level of improvement or degradation of a method when its role changes,<sup>[3]</sup> improving feature location in source code,<sup>[4]</sup> generating natural language summaries for methods,<sup>[6]</sup> characterizing  commits on version control systems into different types, <sup>[7]</sup> and creating signature descriptors for software systems.<sup>[8]</sup>
+Some uses of method stereotype information include improving the precision of metrics calculations <sup>[1]</sup>, creating signature descriptors for software systems <sup>[2]</sup>, measuring the level of improvement or degradation of a method when its role changes <sup>[3]</sup>, improving feature location in source code <sup>[4]</sup>, determining the stereotypes of classes <sup>[5]</sup>, generating natural language summaries for methods <sup>[6]</sup>, characterizing commits on version control systems into different types <sup>[7]</sup>, enhancing object-oriented software comprehension <sup>[8]</sup>, among many others.
 
 # Taxonomy of Method Stereotypes
 
@@ -648,7 +648,7 @@ public void onSubscribe(Disposable d)
 # References
 [1] Dragan, N., Collard, M. L., & Maletic, J. I. (2006, September). Reverse engineering method stereotypes. In 2006 22nd IEEE International Conference on Software Maintenance (pp. 24-34). IEEE.
 
-[2] Guarnera, D., Collard, M. L., Dragan, N., Maletic, J. I., Newman, C., & Decker, M. (2018, September). Automatically Redocumenting Source Code with Method and Class Stereotypes. In 2018 IEEE Third International Workshop on Dynamic Software Documentation (DySDoc3) (pp. 3-4). IEEE.
+[2] Dragan, N., Collard, M. L., & Maletic, J. I. (2009, September). Using method stereotype distribution as a signature descriptor for software systems. In 2009 IEEE International Conference on Software Maintenance (pp. 567-570). IEEE.
 
 [3] Decker, M. J., Newman, C. D., Dragan, N., Collard, M. L., Maletic, J. I., & Kraft, N. A. (2018, May). A taxonomy of how method stereotypes change. In Proceedings of the 40th International Conference on Software Engineering: Companion Proceeedings (pp. 337-338).
 
@@ -660,4 +660,4 @@ public void onSubscribe(Disposable d)
 
 [7] Dragan, N., Collard, M. L., Hammad, M., & Maletic, J. I. (2011, September). Using stereotypes to help characterize commits. In 2011 27th IEEE International Conference on Software Maintenance (ICSM) (pp. 520-523). IEEE.
 
-[8] Dragan, N., Collard, M. L., & Maletic, J. I. (2009, September). Using method stereotype distribution as a signature descriptor for software systems. In 2009 IEEE International Conference on Software Maintenance (pp. 567-570). IEEE.
+[8] Gökmen, R., Heidrich, D., Schreiber, A., & Bichlmeier, C. (2021, August). Stereotypes as design patterns for serious games to enhance software comprehension. In 2021 IEEE Conference on Games (CoG) (pp. 1-3). IEEE.
