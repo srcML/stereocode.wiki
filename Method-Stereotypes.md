@@ -247,12 +247,6 @@ A **void-accessor** is a method that returns information about an object through
 
 Examples for C++:
 ```c++
-void NumArrayTuple::fillShape(std::vector<intptr_t>& shape, unsigned int column ) const {
-  shape.clear ();
-  numeric::array na = getNumArray ( column );
-  shape = num_util::shape ( na );
-}
-
 // @stereotype void-accessor
 inline void visible_cells(int& r1, int& r2, int& c1, int& c2) {
     r1 = toprow;
@@ -406,7 +400,7 @@ public LocalGroup Clone()
 ```
 
 Examples for Java:
-```
+```java
 // @stereotype factory wrapper stateless
 public Processor<Integer, Integer> createIdentityProcessor(int bufferSize) {
     UnicastProcessor<Integer> up = UnicastProcessor.create();
