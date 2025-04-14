@@ -39,7 +39,7 @@ free functions </td>
     </tr>
     <tr>
       <td style="text-align: center;">wrapper</td>
-      <td>Does not read or change parameters. Has at least one call to other class 
+      <td>Does not change parameters. Has at least one call to other class 
 methods or to a free function</td>
     </tr>
     <tr>
