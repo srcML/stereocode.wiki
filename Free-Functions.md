@@ -18,11 +18,11 @@ A ```free function``` is a function that is not bound to a particular class. Sta
     </tr>
     <tr>
       <td style="text-align: center;">global-command</td>
-      <td>Modifies a global or a static variable</td>
+      <td>Changes a global or a static variable</td>
     </tr>
     <tr>
       <td style="text-align: center;">command</td>
-      <td>Modifies a parameter passed by reference</td>
+      <td>Changes a parameter passed by reference</td>
     </tr>
     <tr>
       <td style="text-align: center;">factory</td>
@@ -34,8 +34,7 @@ A ```free function``` is a function that is not bound to a particular class. Sta
     </tr>
     <tr>
       <td style="text-align: center;">literal</td>
-      <td>Does not read or change parameters. No calls to other class methods or to 
-free functions </td>
+      <td>Does not read or change parameters</td>
     </tr>
     <tr>
       <td style="text-align: center;">wrapper</td>
@@ -44,7 +43,7 @@ methods or to a free function</td>
     </tr>
     <tr>
       <td style="text-align: center;">empty</td>
-      <td>Has no statements.</td>
+      <td>Has no statements</td>
     </tr>
   </tbody>
 </table>
