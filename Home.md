@@ -1,8 +1,9 @@
 ## 📄 Stereocode Wiki
 
-There are two sections: 
+There are threesections: 
 * Method Stereotypes
 * Class Stereotypes.
+* Free Functions Stereotypes.
 
 Each section contains a taxonomy along with detailed examples as well as the previous work done on stereotypes.
 
