@@ -6,7 +6,7 @@ Some uses of method stereotype information include improving the precision of me
 
 # Taxonomy of Method Stereotypes
 
-Method stereotypes can be classified into five main categories depending on the role of a method. It is worth noting that a method can be labeled with one or more stereotypes from each category. Stereocode reads no const specifier in the accessor rules and states the conditions of each rule, such as the return type, in the comments of `src/stereotype_classifier.cpp`. The section [Data Members and Calls](#data-members-and-calls) states what counts as a data member and how each call counts. A method that fits no rule gets the stereotype unclassified.
+Method stereotypes can be classified into five main categories depending on the role of a method. It is worth noting that a method can be labeled with one or more stereotypes from each category. Stereocode reads no const specifier in the accessor rules and states the conditions of each rule, such as the return type, in the comments of `src/rules/stereotype_classifier.cpp`. The section [Data Members and Calls](#data-members-and-calls) states what counts as a data member and how each call counts. A method that fits no rule gets the stereotype unclassified.
 
 <table>
     <thead>
