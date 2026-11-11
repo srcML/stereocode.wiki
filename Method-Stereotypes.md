@@ -6,7 +6,7 @@ Some uses of method stereotype information include improving the precision of me
 
 # Taxonomy of Method Stereotypes
 
-Method stereotypes can be classified into five main categories depending on the role of a method. It is worth noting that a method can be labeled with one or more stereotypes from each category.
+Method stereotypes can be classified into five main categories depending on the role of a method. It is worth noting that a method can be labeled with one or more stereotypes from each category. Stereocode reads no const specifier in the accessor rules and states the conditions of each rule, such as the return type, in the comments of `src/stereotype_classifier.cpp`. The section [Data Members and Calls](#data-members-and-calls) states what counts as a data member and how each call counts. A method that fits no rule gets the stereotype unclassified.
 
 <table>
     <thead>
@@ -186,12 +186,12 @@ internal bool HostInNestedPrompt()
 
 Examples for Java:
 ```java
-// @stereotype predicate
+// @stereotype predicate collaborator
 public boolean hasThrowable() {
     return done && error != null;
 }
 
-// @stereotype predicate
+// @stereotype predicate collaborator
 public boolean isOnComplete() {
     return value == null;
 }
@@ -222,7 +222,7 @@ public override string ToString()
     return "LoadObject(" + (_value ?? "null") + ")";
 }
 
-// @stereotype property
+// @stereotype property collaborator
 internal int GetSessionsCount()
 {
     return this.curCimSessionsById.Count;
@@ -230,7 +230,7 @@ internal int GetSessionsCount()
 ```
 Examples for Java:
 ```java
-// @stereotype property
+// @stereotype incidental
 public final int requestFusion(int mode) {
     return mode & ASYNC;
 }
@@ -258,7 +258,7 @@ inline void visible_cells(int& r1, int& r2, int& c1, int& c2) {
 
 Examples for C#:
 ```c#
-// @stereotype void-accessor
+// @stereotype predicate wrapper
 internal bool IsFuzzyMatch(string candidate, string pattern, out int score)
 {
     score = GetDamerauLevenshteinDistance(candidate, pattern);
@@ -313,7 +313,7 @@ protected virtual void Dispose(bool disposing)
 
 internal TypeTable TypeTable
 {
-    // @stereotype set 
+    // @stereotype set collaborator
     set { _serializer.TypeTable = value; }
 }
 ```
@@ -353,7 +353,7 @@ Examples for C#:
 ```c#
 public uint MaxEnvelopeSizeKB
 {
-    // @stereotype non-void-command
+    // @stereotype command
     set
     {
         maxenvelopesizekb = value;
@@ -366,7 +366,7 @@ public uint MaxEnvelopeSizeKB
 
 Examples for Java:
 ```java
-// @stereotype command
+// @stereotype command collaborator
 public void setup() {
     flowable = Flowable.just(1);
     observable = Observable.just(1);
@@ -492,11 +492,12 @@ void subscribe(Flowable<Integer> f, Blackhole bh) {
 
 * ### wrapper
 
-A **wrapper** method does not change an object’s state and has at least one free function call.
+A **wrapper** method does not change an object’s state and has at least one free function call. A call on another object makes the method a controller instead.
 
 Examples for C++:
 
 ```c++
+// @stereotype wrapper
 void OpenGLWindow::flush()
 {
   glFinish();
@@ -506,7 +507,7 @@ void OpenGLWindow::flush()
 
 Examples for C#:
 ```c#
-// @stereotype controller
+// @stereotype wrapper
 protected virtual void Dispose(bool disposing)
 {
     if (disposing)
@@ -519,6 +520,7 @@ protected virtual void Dispose(bool disposing)
 
 Examples for Java:
 ```java
+// @stereotype wrapper
 public void onSubscribe(@NonNull Disposable d) {
     DisposableHelper.setOnce(upstream, d);
 }
@@ -572,7 +574,7 @@ virtual double errorDef () const {
 
 Examples for C#:
 ```c#
-// @stereotype wrapper stateless
+// @stereotype command
 public override void EnterNestedPrompt()
 {
     EnterNestedPrompt(null);
@@ -582,7 +584,7 @@ public override void EnterNestedPrompt()
 
 Examples for Java:
 ```java
-// @stereotype wrapper stateless
+// @stereotype controller stateless
 public void successDetaches() throws Exception {
     Disposable d = Disposable.empty();
     final WeakReference<Disposable> wr = new WeakReference<>(d);
@@ -638,6 +640,30 @@ public void onSubscribe(Disposable d)
 
 }
 ```
+
+# Data Members and Calls
+
+Each rule of this page reads two kinds of facts about a method, namely the data members that the method uses or changes and the calls that it makes. Stereocode determines these facts by the conventions of this section.
+
+### Data members
+
+* The data members of a type are its fields and the fields of each parent type that the archive defines.
+* A static field counts as a global variable for reads and writes alike. A method that uses only static fields therefore uses no state of the object.
+* A Java member class without `static` counts the fields of its enclosing instances as its own data members, also where the code writes `Outer.this.field`.
+* The object itself passed to a constructor, as in `new A(this)`, uses no state of the object.
+* A C# set accessor returns `void` and receives the new value of its property as its parameter.
+* A C++ method defined outside its class belongs to the class that its qualified name names, such as `Surface::draw`. Where the class sits in a namespace, a `using namespace` directive before the definition reaches the class, provided that exactly one class of that name fits.
+
+### Calls
+
+* A call to a method of the own type or of a parent type counts by the stereotypes of the called method. A call to an accessor reads the object, while a call that reaches only degenerate methods (incidental, stateless, or empty) counts like a call of a free function. Any other call may change the object. A call reaches every method of its name, overloads included.
+* A call on a data member counts the same way when the type of the data member is a type of the archive, such as `items.add(x)` for a data member `items` of a class `ItemList` of the archive. Stereocode follows an alias of the type, such as `using ItemPtr = std::unique_ptr<Item>;`, `typedef Item* ItemPtr;`, or a C# directive `using Alias = N.Item;`, as well as the standard smart pointers. A call on a data member of a type outside the archive may change the data member.
+* A query method only reads the data member that it is called on. The default query methods are `size`, `empty`, `length`, `count`, `c_str`, `capacity`, and `max_size` in C++, `Count`, `Contains`, `ContainsKey`, `TryGetValue`, `ToString`, `Equals`, and `GetHashCode` in C#, and `size`, `isEmpty`, `length`, `get`, `contains`, `containsKey`, `equals`, `hashCode`, and `toString` in Java. The option `-q` adds query methods.
+* The rules ignore the calls that only report or end the program, namely `assert`, `exit`, and `abort` in C++, `Console.WriteLine`, `Console.Write`, `Console.Error.WriteLine`, `Trace.WriteLine`, `Debug.Assert`, `Debug.WriteLine`, `Environment.Exit`, and `nameof` in C#, and `System.out.println`, `System.out.print`, `System.out.printf`, `System.err.println`, and `System.exit` in Java. The option `-c` adds calls to ignore.
+* A call through the name of a type, such as `File.Delete(path)` in C# or `Math.max(a, b)` in Java, counts as a call of a free function. A C++ call qualified with the name of the own type or of a parent type, such as `Base::draw()`, calls a method of the object itself.
+* A call on a parameter, on a local variable, or on the result of another call, such as `test()` in `Flowable.just(1).test()`, is a call on another object.
+* A constructor call with `new` counts toward factory and stateless. The wrapper and controller rules leave such a call out, while a method with such a call is never incidental. `std::make_unique` and `std::make_shared` count as `new`.
+* A method group or a method reference of the own type, such as `Start(OnWorkFinished)` in C# or `this::process` in Java, is no call and no use of the object. A method reference of a data member, such as `items::add`, reads the data member.
 
 # References
 [1] Dragan, N., Collard, M. L., & Maletic, J. I. (2006, September). Reverse engineering method stereotypes. In 2006 22nd IEEE International Conference on Software Maintenance (pp. 24-34). IEEE.

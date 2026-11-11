@@ -24,7 +24,7 @@ Class stereotypes can be classified into the following categories:
             <td>Encapsulates data and consists mainly of accessor methods</td>
         </tr>       
         <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#command>command</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#commander>commander</td>
             <td>Encapsulates behavior and consists mainly of mutator methods</td>
         </tr>   
          <tr>
@@ -37,11 +37,11 @@ Class stereotypes can be classified into the following categories:
         <td>Creator of objects and has mostly factory methods</td>
         </tr>   
          <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#control>control</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#controller>controller</td>
         <td>Provides functionality to control external objects. Consists mostly of controller and factory methods</td>
         </tr>   
            <tr>
-            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#pure-control>pure-control</td>
+            <td style="text-align: center;"><a href=https://github.com/srcML/stereocode/wiki/Class-Stereotypes#pure-controller>pure-controller</td>
         <td>Special case of controller. Consists only of controller and factory methods</td>
         </tr>       
         <tr>
@@ -76,13 +76,17 @@ Class stereotypes can be classified into the following categories:
 
 A given class may have one or more of these stereotypes. For example, a **boundary data-provider** class consists mostly of accessor and collaborational methods.
 
+For a struct, a union, an enum, or an interface, the stereotypes large-class, lazy-class, data-class, and small-class take the kind of the type in place of class, such as data-struct, small-union, or small-enum.
+
 # Rules for Class Stereotype Identification
 To determine the stereotypes of classes in a given software system, we start by identifying the method stereotypes. This information is then used to calculate the class signatures. Class stereotypes can then be derived from these class signatures using a set of rules that map the class signatures' characteristics to the class stereotype taxonomy.<sup>[1]</sup>
+
+Stereocode labels each named type of the archive, nested types included under their qualified names, such as `Outer::Inner`. Local and anonymous classes get no stereotype. The counts of a type leave out its constructors and destructors. A method counts once in each group that holds one of its stereotypes. A method that appears in several `#if` branches also counts once. A type that fits no rule gets the stereotype unclassified.
 
 Notation used in the rules:
 * **{stereotype}** is the set of method stereotypes of the type **stereotype**. For example, **{get}** is a set consisting of methods such as get, get collaborator, get incidental, etc.
 
-* **{stereotype category}** is the set of method stereotypes of the category **stereotype category**. For example, **{accessor}** is a set consisting of all accessors (get, predicate, etc), accessors collaborators (get collaborator, predicate collaborator, etc) and accessors degenerate (predicate stateless, void-accessor empty, etc). The set **{collaborators}** consists of all the collaborational methods (get collaborator, set collaborator, factory collaborator, etc). Thus, the set {non-collaborators} = {methods} - {collaborators}. 
+* **{stereotype category}** is the set of method stereotypes of the category **stereotype category**. For example, **{accessor}** is a set consisting of all accessors (get, predicate, etc) and accessors collaborators (get collaborator, predicate collaborator, etc). The set **{collaborators}** consists of all the collaborational methods (get collaborator, set collaborator, factory collaborator, etc). Thus, the set {non-collaborators} = {methods} - {collaborators}. 
 
 * **{methods}** is the set of all methods in a class.
 
@@ -95,11 +99,11 @@ To identify the class stereotype **entity**, the following rules need to be sati
 {accessors} - {get} ≠ ∅ &<br/>
 {mutators} - {set} ≠ ∅
 
-* The ratio of collaborational to non-collaborational methods is 2:1<br/>
-|collaborators| / |non-collaborators| = 2
+* The ratio of collaborational to non-collaborational methods is at most 2:1<br/>
+|collaborators| ≤ 2 |non-collaborators|
 
 * They can have factory methods but no controller methods<br/>
-|controller| ≠ 0
+|controller| = 0
 
 ### minimal-entity
 To identify the class stereotype **minimal-entity**, the following rules need to be satisfied:
@@ -108,8 +112,8 @@ To identify the class stereotype **minimal-entity**, the following rules need to
 {methods} - ({get}∪ {set} ∪ {command} 
 ∪ {non-void-command}) = ∅ & |get| ≠ 0 & |set| ≠ 0 & ({command} ∪ {non-void-command}) ≠ ∅
 
-* The ratio of collaborational to non-collaborational methods is 2:1<br/>
-|collaborators| / |non-collaborators| = 2
+* The ratio of collaborational to non-collaborational methods is at most 2:1<br/>
+|collaborators| ≤ 2 |non-collaborators|
 
 ### data-provider
 To identify the class stereotype **data-provider**, the following rules need to be satisfied:
@@ -120,8 +124,8 @@ To identify the class stereotype **data-provider**, the following rules need to 
 * Low control of other classes<br/> 
 |accessors| > 2 (|controller| + |factory|)
 
-### command
-To identify the class stereotype **command**, the following rules need to be satisfied:
+### commander
+To identify the class stereotype **commander**, the following rules need to be satisfied:
 
 * It consists mostly of mutators<br/> 
 |mutators| > 2 |accessors| 
@@ -147,8 +151,8 @@ To identify the class stereotype **factory**, the following rules need to be sat
 * It consists mostly of factory methods<br/>
 |factory| > ${2\over3}$ |methods|
  
-### control
-To identify the class stereotype **control**, the following rules need to be satisfied:
+### controller
+To identify the class stereotype **controller**, the following rules need to be satisfied:
 
 * High control of other classes<br/>
 |controller| + |factory| > ${2\over3}$ |methods| 
@@ -159,9 +163,9 @@ To identify the class stereotype **control**, the following rules need to be sat
 ### pure-controller
 To identify the class stereotype **pure-controller**, the following rules need to be satisfied:
 
-* Only controller and factory methods with no mutator, accessor, or collaborator methods<br/>
+* Only controller and factory methods with no mutator, accessor, collaborator, or wrapper methods<br/>
 |controller| + |factory| ≠ 0 &<br/>
-|accessors| + | mutators| + |collaborator| = 0
+|accessors| + |mutators| + |collaborator| + |wrapper| = 0
 
 * There must be at least one controller method<br/> 
 |controller| ≠ 0 
@@ -181,7 +185,7 @@ ${1\over5}$ |methods| < |accessors| + |mutators|<br/> < ${2\over3}$ |methods|<br
 * Number of methods in a class is high<br/>
 |methods| > average + stdev 
 
-Note that **average** and **stdev** of number of methods are calculated per system. Their default values are 21 and 1 respectively in the stereocode tool.
+Note that **average** and **stdev** of number of methods are calculated per system. Stereocode computes the average and the standard deviation of the method counts of the types of each run, with constructors and destructors left out. The option `-l` sets the threshold in place of average + stdev.
 
 ### lazy-class
 To identify the class stereotype **lazy-class**, the following rules need to be satisfied:
@@ -210,8 +214,8 @@ To identify the class stereotype **data-class**, the following rules need to be 
 ### small-class
 To identify the class stereotype **small-class**, the following rules need to be satisfied:
 
-*  Number of methods in a class is less than 3<br/>
-|methods| < 3 
+*  Number of methods in a class is at least 1 and less than 3<br/>
+0 < |methods| < 3 
 
 ### empty
 To identify the class stereotype **empty**, the following rules need to be satisfied:
