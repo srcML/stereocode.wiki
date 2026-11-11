@@ -651,12 +651,12 @@ Each rule of this page reads two kinds of facts about a method, namely the data 
 * A static field counts as a global variable for reads and writes alike. A method that uses only static fields therefore uses no state of the object.
 * A Java member class without `static` counts the fields of its enclosing instances as its own data members, also where the code writes `Outer.this.field`.
 * The object itself passed to a constructor, as in `new A(this)`, uses no state of the object.
-* A C# set accessor returns `void` and receives the new value of its property as its parameter.
+* A C# set accessor returns `void` and receives the new value of its property as its parameter. The type of this parameter counts for collaborator, as the type of any other parameter does.
 * A C++ method defined outside its class belongs to the class that its qualified name names, such as `Surface::draw`. Where the class sits in a namespace, a `using namespace` directive before the definition reaches the class, provided that exactly one class of that name fits.
 
 ### Calls
 
-* A call to a method of the own type or of a parent type counts by the stereotypes of the called method. A call to an accessor reads the object, while a call that reaches only degenerate methods (incidental, stateless, or empty) counts like a call of a free function. Any other call may change the object. A call reaches every method of its name, overloads included.
+* A call to a method of the own type or of a parent type counts by the stereotypes of the called method. A call to an accessor reads the object, while a call that reaches only degenerate methods (incidental, stateless, or empty) counts like a call of a free function. Any other call may change the object. A call reaches every method of its name, overloads included. A call of a virtual method counts by the method that it names, without the methods that override that method.
 * A call on a data member counts the same way when the type of the data member is a type of the archive, such as `items.add(x)` for a data member `items` of a class `ItemList` of the archive. Stereocode follows an alias of the type, such as `using ItemPtr = std::unique_ptr<Item>;`, `typedef Item* ItemPtr;`, or a C# directive `using Alias = N.Item;`, as well as the standard smart pointers. A call on a data member of a type outside the archive may change the data member.
 * A query method only reads the data member that it is called on. The default query methods are `size`, `empty`, `length`, `count`, `c_str`, `capacity`, and `max_size` in C++, `Count`, `Contains`, `ContainsKey`, `TryGetValue`, `ToString`, `Equals`, and `GetHashCode` in C#, and `size`, `isEmpty`, `length`, `get`, `contains`, `containsKey`, `equals`, `hashCode`, and `toString` in Java. The option `-q` adds query methods.
 * The rules ignore the calls that only report or end the program, namely `assert`, `exit`, and `abort` in C++, `Console.WriteLine`, `Console.Write`, `Console.Error.WriteLine`, `Trace.WriteLine`, `Debug.Assert`, `Debug.WriteLine`, `Environment.Exit`, and `nameof` in C#, and `System.out.println`, `System.out.print`, `System.out.printf`, `System.err.println`, and `System.exit` in Java. The option `-c` adds calls to ignore.
@@ -664,6 +664,7 @@ Each rule of this page reads two kinds of facts about a method, namely the data 
 * A call on a parameter, on a local variable, or on the result of another call, such as `test()` in `Flowable.just(1).test()`, is a call on another object.
 * A constructor call with `new` counts toward factory and stateless. The wrapper and controller rules leave such a call out, while a method with such a call is never incidental. `std::make_unique` and `std::make_shared` count as `new`.
 * A method group or a method reference of the own type, such as `Start(OnWorkFinished)` in C# or `this::process` in Java, is no call and no use of the object. A method reference of a data member, such as `items::add`, reads the data member.
+* A variable passed with `ref` or `out` in C#, such as `count` in `Interlocked.Increment(ref count)`, counts as written by the call, whether the variable is a data member, a parameter, or a static field, since the called method may write the variable.
 
 # References
 [1] Dragan, N., Collard, M. L., & Maletic, J. I. (2006, September). Reverse engineering method stereotypes. In 2006 22nd IEEE International Conference on Software Maintenance (pp. 24-34). IEEE.
