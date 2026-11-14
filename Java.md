@@ -1,13 +1,32 @@
-The rules of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes), the [free-function stereotypes](https://github.com/srcML/stereocode/wiki/Free-Function-Stereotypes), and the [class stereotypes](https://github.com/srcML/stereocode/wiki/Class-Stereotypes) hold in Java as in every language of Stereocode. This page gives the forms that the facts of these rules take in Java, the built-in lists that Stereocode reads for Java, and one labeled example of each stereotype. The section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) states in full how Stereocode reads data members, types, returned values, and calls in Java.
+The rules of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes), the [free-function stereotypes](https://github.com/srcML/stereocode/wiki/Free-Function-Stereotypes), and the [class stereotypes](https://github.com/srcML/stereocode/wiki/Class-Stereotypes) hold in Java as in every language of Stereocode. The section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) of the method stereotypes states the conventions by which Stereocode determines the facts of these rules in every language. This page gives the forms that these facts take in Java, the built-in lists that Stereocode reads for Java, and one labeled example of each stereotype.
 
 # Language Facts
 
-* A method reaches its object through `this`. A member class without `static` counts the data members of its enclosing instances as its own, while `Outer.this` names the enclosing instance of the class `Outer`.
-* A parameter of a type that is not primitive shares its object with the caller, as does a variadic parameter such as `int... out`.
-* Each component of a record has an accessor of its name. Each method of the body of an enum constant counts as a method of the enum.
-* Inside a local or an anonymous class, `this` and `super` name the object of that class. `new Runnable() { }` creates an object.
-* A call without an object to a method that no type of the archive defines is a call to the object itself when its name is an accessor of `Object` with its number of arguments, namely `equals`, `hashCode`, `toString`, `getClass`, or `clone`. The same holds when the class has a parent outside the archive.
+### Classes and functions
+
 * Interfaces and enums get their stereotypes with the options `-i` and `-e`.
+* Each component of a record has an accessor of the same name. A call to such an accessor that the record leaves implicit, such as `high()` for the component `high`, reads the object. `span.high()` on a data member `span` of a record type reads the data member.
+* Each method that the body of an enum constant defines counts as a method of the enum. A call to a method that the enum declares takes precedence over the methods of the constant bodies. An abstract method of the enum has no definition. A call to such a method thus reaches no method with stereotypes, even where a constant body defines the method.
+
+### Data members
+
+* A method reaches its object through `this`.
+* A member class without `static` counts the fields of its enclosing instances as its own data members. `Outer.this` names the enclosing instance of the class `Outer`. `Outer.this.field` therefore counts as a data member as well.
+* Inside a local or an anonymous class, `this` and `super` name the object of that class, while `Outer.this` still names the object of the enclosing class. `this.x` thus names the member `x` of the local class and counts as a local variable of the enclosing method. A call through `this` or `super` is a call on an object other than the object of that method, as is a call without an object of a method that the local class defines.
+
+### Types and variables
+
+* A parameter of a type that is not primitive shares its object with the caller. A parameter of variable arity, such as `int... values`, counts as the array parameter `int[] values`. A write to one of its elements thus reaches the caller, as a write to an element of any array parameter does.
+* Imports decide which class of the archive a type name refers to. An import of one type, such as `import model.Tag;`, takes precedence over the types of the other files of the package of the current file, while an import of every type of a package, such as `import model.*;`, yields to these types.
+* Stereocode reads a type without its annotations, as `int` for `@Range(min = 0) int`. The arguments of an annotation inside a method body count as no read and no call.
+* The variable of a type pattern, such as `found` of `other instanceof Gauge found`, is a local variable of the type that the pattern names.
+
+### Calls
+
+* A call without an object whose name matches no method of the type or of its ancestors in the archive is a call to the object itself in two cases. First, the name is an accessor of `Object` with its number of arguments, namely `equals`, `hashCode`, `toString`, `getClass`, or `clone`. Second, the type has a parent outside the archive. Such a call stays a call of a free function where its name is a static method that the type can access, such as a static method of an ancestor or of a static import.
+* In a member class without `static`, a call without an object names the method of the nearest type that has a method of that name. The search runs through the class and its ancestors first and then through the type of each enclosing instance with its ancestors, from the innermost outward. `Outer.this.m()` names a method of the enclosing instance of the type `Outer`.
+* `Greeter.super.greet()` calls the method `greet` of the interface `Greeter` on the object itself.
+* The creation of an object of an anonymous class, such as `new Runnable() { ... }`, is a constructor call of its parent type.
 
 # Built-in Lists
 
@@ -25,7 +44,7 @@ A type of this list makes no method a *collaborator* and no return type of a *fa
 <details>
 <summary>Ignored calls (5 entries)</summary>
 
-The rules ignore a call of these names, also after a qualifier, as `std::exit` for `exit` and `System.Console.WriteLine` for `Console.WriteLine`.
+The rules ignore a call of these names, also after a qualifier.
 
 `System.err.println`, `System.exit`, `System.out.print`, `System.out.printf`, `System.out.println`
 

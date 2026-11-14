@@ -1,13 +1,31 @@
-The rules of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes), the [free-function stereotypes](https://github.com/srcML/stereocode/wiki/Free-Function-Stereotypes), and the [class stereotypes](https://github.com/srcML/stereocode/wiki/Class-Stereotypes) hold in C and C++ as in every language of Stereocode. This page gives the forms that the facts of these rules take in C and C++, the built-in lists that Stereocode reads for C and C++, and one labeled example of each stereotype. The section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) states in full how Stereocode reads data members, types, returned values, and calls in C and C++.
+The rules of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes), the [free-function stereotypes](https://github.com/srcML/stereocode/wiki/Free-Function-Stereotypes), and the [class stereotypes](https://github.com/srcML/stereocode/wiki/Class-Stereotypes) hold in C and C++ as in every language of Stereocode. The section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) of the method stereotypes states the conventions by which Stereocode determines the facts of these rules in every language. This page gives the forms that these facts take in C and C++, the built-in lists that Stereocode reads for C and C++, and one labeled example of each stereotype.
 
 # Language Facts
 
+### Classes and functions
+
 * Stereocode reads a C unit as a C++ unit. A C unit thus holds free functions, structs, and unions, which get their stereotypes with the options `-f`, `-t`, and `-u`.
-* A method reaches its object through `this` or `*this`. A name without `this->` may also name a data member of the class.
-* A parameter shares its object with the caller when it is a reference, a pointer, or an array to an object that is not const.
-* A const method changes only `mutable` data members. Such a method is a *set* when it changes one data member and a *command* only when it changes more than one data member or the whole object.
-* A method creates an object with `new`, also without an argument list, as in `new Matrix`.
+* A method defined outside its class belongs to the class that its qualified name names, such as `Surface::draw`. Where the class sits in a namespace, a `using namespace` directive before the definition reaches the class, provided that exactly one class of that name fits. Where every method of that name in the class is static, the definition is a static method, also where its parameter types differ in their text from those of the declaration.
 * A method that several `#if` alternatives define counts once in the class stereotypes, with the stereotypes of its first definition.
+
+### Data members
+
+* A method reaches its object through `this` or `*this`. A name without `this->` may also name a data member of the class.
+* A const method changes only `mutable` data members. Such a method is a *set* when it changes one data member and a *command* only when it changes more than one data member or the whole object.
+* Inside a local class, `this` names the object of that class. `this->x` thus names the member `x` of the local class and counts as a local variable of the enclosing method. A call through `this` is a call on an object other than the object of that method, as is a call without an object of a method that the local class defines.
+
+### Types and variables
+
+* A parameter shares its object with the caller when it is a reference, a pointer, or an array to an object that is not const.
+* A function pointer, such as `bool (*filter)(int);`, declares a data member, a parameter, or a local variable, never a method.
+* Stereocode resolves an alias of the type of a data member, such as `using ItemPtr = std::unique_ptr<Item>;` or `typedef Item* ItemPtr;`, to the aliased type. A standard smart pointer, such as `std::unique_ptr<Item>`, counts by the type `Item` of the object that it manages.
+
+### Calls
+
+* A call qualified with the name of the own type or of a parent type, such as `Base::draw()`, calls a method of the object itself. A member alias of the type or of a parent, such as `typedef StaticDialog MyBaseClass;`, qualifies such a call as the name of the parent does. A call qualified with the name of any other type remains a call of a free function.
+* Beyond the two cases of the section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls), a call to the object itself whose method no type of the archive defines reads the object where the call stands in a const method of a type with a parent outside the archive, since a const method changes only `mutable` data members.
+* A binary operator whose left operand is `*this`, such as `*this == other`, calls the operator function of the type or a free function. `<<` and `>>` after a stream or after a variable of a class of the archive are calls on that variable. Each operand that `>>` extracts into is written, while a shift of a number counts as no call.
+* A method creates an object with `new`, also without an argument list, as in `new Matrix`. `std::make_unique` and `std::make_shared` count as `new`.
 
 # Built-in Lists
 
@@ -25,7 +43,7 @@ A type of this list makes no method a *collaborator* and no return type of a *fa
 <details>
 <summary>Ignored calls (3 entries)</summary>
 
-The rules ignore a call of these names, also after a qualifier, as `std::exit` for `exit` and `System.Console.WriteLine` for `Console.WriteLine`.
+The rules ignore a call of these names, also after a qualifier, as `std::exit` for `exit`.
 
 `abort`, `assert`, `exit`
 

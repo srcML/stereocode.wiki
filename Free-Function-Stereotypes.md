@@ -53,13 +53,11 @@ A ```free function``` is a function that is not bound to a particular class. Sta
 
 TABLE 1. Taxonomy of Free Function Stereotypes.
 
-Stereocode labels free functions and static methods only with the option `-f`. A C# function among the top-level statements of a program counts as a free function. A main function and an empty function get no other stereotype, while a function can carry several of the other stereotypes, such as predicate wrapper.
+Stereocode labels free functions and static methods only with the option `-f`. Each language page states which functions count as free functions, such as a function among the top-level statements of a C# program. A main function and an empty function get no other stereotype, while a function can carry several of the other stereotypes, such as predicate wrapper.
 
 A returned value is derived from the parameters when the function uses a parameter and a return expression returns a parameter or computes a value, such as `return a < b;` or `return found;`.
 
-A parameter shares its object with the caller when it is a C++ reference, pointer, or array to an object that is not const, a C# `ref` or `out` parameter or a parameter of a non-primitive type, or a Java parameter of a non-primitive type. A C# struct or enum of the archive passed by value is a copy that shares nothing, also with generic arguments such as `Slot<string>`. The modifier `in` before a C# parameter of a class type leaves the object shared, since `in` makes only the reference read-only. The page [Python and JavaScript](https://github.com/srcML/stereocode/wiki/Python-and-JavaScript) states which parameters of these languages share their objects.
-
-A call on an element of a shared parameter, such as `others[0].clear()`, is a call on the parameter. A variable passed with `ref` or `out`, such as `data` in `Read(ref data)`, counts as written by the call. The query methods and the ignored calls of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) hold for free functions as well.
+Whether a parameter shares its object with the caller depends on the forms of its language, such as a C++ reference to an object that is not const or a Java parameter of a type that is not primitive. Table 2 of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#languages) compares these forms, while each language page states them in full. The conventions of the section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) on types, returned values, and calls hold for free functions as well, such as the query methods and the ignored calls.
 
 # Rules for Free Function Stereotype Identification
 

@@ -1,13 +1,40 @@
-The rules of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes), the [free-function stereotypes](https://github.com/srcML/stereocode/wiki/Free-Function-Stereotypes), and the [class stereotypes](https://github.com/srcML/stereocode/wiki/Class-Stereotypes) hold in C# as in every language of Stereocode. This page gives the forms that the facts of these rules take in C#, the built-in lists that Stereocode reads for C#, and one labeled example of each stereotype. The section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) states in full how Stereocode reads data members, types, returned values, and calls in C#.
+The rules of the [method stereotypes](https://github.com/srcML/stereocode/wiki/Method-Stereotypes), the [free-function stereotypes](https://github.com/srcML/stereocode/wiki/Free-Function-Stereotypes), and the [class stereotypes](https://github.com/srcML/stereocode/wiki/Class-Stereotypes) hold in C# as in every language of Stereocode. The section [Data Members and Calls](https://github.com/srcML/stereocode/wiki/Method-Stereotypes#data-members-and-calls) of the method stereotypes states the conventions by which Stereocode determines the facts of these rules in every language. This page gives the forms that these facts take in C#, the built-in lists that Stereocode reads for C#, and one labeled example of each stereotype.
 
 # Language Facts
 
-* A method reaches its object through `this`. The accessors `get` and `set` of a property are methods of the class. The hidden `value` of a setter counts as a parameter.
-* A parameter shares its object with the caller when it is a `ref` or `out` parameter or a parameter of a class type, also with the modifier `in`. A struct or an enum of the archive passed by value is a copy.
-* A method with the specifier `async` returns the value of its task. `Task` thus counts as void and `Task<T>` as `T`.
-* An event without accessors is a data member of its delegate type.
-* A call without an object to a method that no type of the archive defines is a call to the object itself when its name is an accessor of `object` with its number of arguments, namely `Equals`, `GetHashCode`, `ToString`, `GetType`, or `MemberwiseClone`. The same holds when the class has a parent outside the archive.
+### Classes and functions
+
 * A function among the top-level statements of a program is a free function. Structs and interfaces get their stereotypes with the options `-t` and `-i`.
+* The accessors `get` and `set` of a property are methods of the class. A set accessor returns `void` and receives the new value of its property as the hidden parameter `value`. The type of this parameter counts for *collaborator*, as the type of any other parameter does.
+
+### Data members
+
+* A method reaches its object through `this`.
+* An event without accessors is a data member of its delegate type, while a static event counts as a static field. A call to any method on an event, such as `Closed.SafeInvoke(this, args)`, reads the event and counts as a call of a free function.
+
+### Types and variables
+
+* A parameter shares its object with the caller when it is a `ref` or `out` parameter or a parameter of a class type. The modifier `in` before a parameter of a class type leaves the object shared, since `in` makes only the reference read-only. A struct or an enum of the archive passed by value is a copy that shares nothing, also with generic arguments such as `Slot<string>`.
+* Using directives decide which class of the archive a type name refers to. A directive for every type of a namespace, such as `using Model;`, yields to the types that the other files of the namespace of the current file declare. Stereocode follows a using alias directive, such as `using Alias = N.Item;`, for the type of a data member.
+* Stereocode reads a type without its attributes. The arguments of an attribute inside a method body, such as `[Obsolete("x")]` on a local variable, count as no read and no call.
+* Stereocode reads `System.Nullable<int>` as `int?`, a primitive type that makes no method a *collaborator*.
+* The variable of a type pattern, such as `found` of `other is Gauge found`, is a local variable of the type that the pattern names. The variables of a tuple declaration, such as `var (low, high) = pair;`, of a using declaration, and of a query expression, such as `item` of `from item in items`, are local variables as well.
+* A deconstruction such as `(low, high) = pair;` writes `low` and `high`. The discard `_`, as in `_ = Run();` or `Parse(text, out _)`, is no variable.
+* The null-forgiving operator `!` changes no fact about the variable that it follows. `buffer![0] = value` writes `buffer`, `writer!.Flush()` is a call on `writer`, and `return name!;` returns `name`.
+* A name in the argument of `nameof`, such as `label` of `nameof(label)`, reads no value.
+* The name before `=` or `:` in an object initializer, a `with` expression, or a property pattern, such as `Left` of `other with { Left = 1 }`, names a member of the created or matched object and reads no data member.
+
+### Returned values
+
+* A method with the specifier `async` returns the value of its task. `Task` and `ValueTask` count as `void`, while `Task<T>` and `ValueTask<T>` count as `T`. A method without `async` returns the task itself.
+* `return ref head;` returns the data member `head`, as `return head;` does.
+
+### Calls
+
+* A call without an object whose name matches no method of the type or of its ancestors in the archive is a call to the object itself in two cases. First, the name is an accessor of `System.Object` with its number of arguments, namely `Equals`, `GetHashCode`, `ToString`, `GetType`, or `MemberwiseClone`. Second, the type has a parent outside the archive. Such a call stays a call of a free function where its name is a static method that the type can access, such as a static method of an ancestor or of a `using static` directive.
+* A call on a data member through an extension method of the archive, such as `basket.IsEmpty()` for `IsEmpty(this Basket basket)`, counts as the static call `BasketExtensions.IsEmpty(basket)` does. It reads the data member and counts as a call of a free function.
+* A variable passed with `ref` or `out`, such as `count` in `Interlocked.Increment(ref count)`, counts as written by the call, whether the variable is a data member, a parameter, or a static field, since the called method may write the variable.
+* A target-typed `new()`, a creation with an initializer such as `new Report { }`, and an anonymous object `new { Total = 1 }` are constructor calls.
 
 # Built-in Lists
 
@@ -25,7 +52,7 @@ A type of this list makes no method a *collaborator* and no return type of a *fa
 <details>
 <summary>Ignored calls (8 entries)</summary>
 
-The rules ignore a call of these names, also after a qualifier, as `std::exit` for `exit` and `System.Console.WriteLine` for `Console.WriteLine`.
+The rules ignore a call of these names, also after a qualifier, as `System.Console.WriteLine` for `Console.WriteLine`.
 
 `Console.Error.WriteLine`, `Console.Write`, `Console.WriteLine`, `Debug.Assert`, `Debug.WriteLine`, `Environment.Exit`, `nameof`, `Trace.WriteLine`
 
