@@ -81,7 +81,7 @@ For a struct, a union, an enum, or an interface, the stereotypes large-class, la
 # Rules for Class Stereotype Identification
 To determine the stereotypes of classes in a given software system, we start by identifying the method stereotypes. This information is then used to calculate the class signatures. Class stereotypes can then be derived from these class signatures using a set of rules that map the class signatures' characteristics to the class stereotype taxonomy.<sup>[1]</sup>
 
-Stereocode labels each named type of the archive, nested types included under their qualified names, such as `Outer::Inner`. Local and anonymous classes get no stereotype. The counts of a type leave out its constructors and destructors. A method counts once in each group that holds one of its stereotypes. A method that appears in several `#if` branches also counts once. A type that fits no rule gets the stereotype unclassified.
+Stereocode labels each named type of the archive, nested types included under their qualified names, such as `Outer::Inner`. Local and anonymous classes get no stereotype. The counts of a type leave out its constructors and destructors. A method counts once in each group that holds one of its stereotypes. A method that appears in several `#if` branches also counts once. Each method that the body of a Java enum constant defines counts as a method of the enum. A type that fits no rule gets the stereotype unclassified.
 
 Notation used in the rules:
 * **{stereotype}** is the set of method stereotypes of the type **stereotype**. For example, **{get}** is a set consisting of methods such as get, get collaborator, get incidental, etc.
